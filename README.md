@@ -157,7 +157,7 @@ Docs: [docs.pwabuilder.com](https://docs.pwabuilder.com/), [PWABuilder on GitHub
 
 ### C. Capacitor on your own computer
 
-Needs [Node.js](https://nodejs.org/), [Java 21](https://adoptium.net/) and
+Needs [Node.js](https://nodejs.org/) (Node 24 or newer — Capacitor 9 asks for it), [Java 21](https://adoptium.net/) and
 [Android Studio](https://developer.android.com/studio) (with the Android SDK).
 
 ```bash
