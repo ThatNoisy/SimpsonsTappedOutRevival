@@ -22,12 +22,32 @@ python3 -m http.server 3000
 Any static file server works. Opening `index.html` directly with `file://` does **not** work,
 because the game uses ES modules.
 
-**Free hosting (GitHub Pages)**
+**Deploy to free static hosting**
 
-1. Push the files (everything except `test-shot-*.png`) to a GitHub repository.
-2. Repository → **Settings → Pages** → Source: *Deploy from a branch* → branch `main`, folder `/ (root)` → Save.
-3. Open `https://<user>.github.io/<repo>/`. All paths are relative, so the game works in a sub-folder.
-4. For the installable PWA (Add to Home Screen), serve over HTTPS — GitHub Pages does this for you.
+This is a plain static site: no build command, no output folder, no server code. Any host that serves files works.
+
+*GitHub Pages — automatic (GitHub Actions)*
+1. Push the project to the `main` branch. The workflow `.github/workflows/deploy-pages.yml` publishes the site on every push.
+2. Repository → **Settings → Pages → Build and deployment → Source**: choose **GitHub Actions**. (The workflow also tries to switch Pages on by itself. If the first run fails, set this option and run the workflow again from the Actions tab.)
+3. The game is at `https://<user>.github.io/<repo>/`. All paths are relative, so a sub-folder URL works.
+
+*GitHub Pages — from a branch (no Actions)*
+1. Push the project to `main`.
+2. **Settings → Pages → Source**: *Deploy from a branch* → branch `main`, folder `/ (root)` → Save.
+3. Open `https://<user>.github.io/<repo>/` after a minute. The `.nojekyll` file stops GitHub from processing the files with Jekyll.
+
+*Vercel*
+1. On vercel.com: **Add New → Project** → import the repository.
+2. Framework preset: **Other**. Build command: leave empty. Output directory: leave empty (the repository root is the site).
+3. Deploy. `vercel.json` sets the manifest file type and stops the browser from caching `sw.js`. From a terminal you can also run `npx vercel --prod` in the project folder.
+
+*Netlify, Cloudflare Pages and other static hosts*
+- Netlify: build command empty, publish directory `.` — or drag the project folder to the dashboard.
+- Cloudflare Pages: build command empty, output directory `/`.
+
+*After the first deploy*
+- Use HTTPS (all these hosts do this) so the service worker and "Add to Home Screen" work.
+- After you change files in `src/`, change `CACHE` in `sw.js` (for example to `springfield-revival-v3`). Then installed copies fetch the new files.
 
 ## How to play
 
@@ -82,6 +102,9 @@ styles.css            all UI styles
 manifest.webmanifest  PWA manifest
 sw.js                 service worker (network-first, offline cache)
 icons/                generated app icons
+vercel.json           Vercel headers (manifest file type, no browser cache for sw.js)
+.nojekyll             empty file; stops Jekyll processing on GitHub Pages
+.github/workflows/deploy-pages.yml   publishes the site to GitHub Pages on push
 research/RESEARCH.md  research report (sources, mechanics, archive inventory, architecture)
 src/
   main.js             boot, main loop, save logic, autosave, service worker

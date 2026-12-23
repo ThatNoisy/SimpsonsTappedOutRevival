@@ -1,5 +1,6 @@
 // Service worker: caches the app shell so the game starts offline after the first visit.
-const CACHE = 'springfield-revival-v1';
+// All paths are relative, so this works in a domain root and in a sub-folder (GitHub Pages).
+const CACHE = 'springfield-revival-v2';
 const ASSETS = [
   './', './index.html', './styles.css', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
@@ -8,12 +9,21 @@ const ASSETS = [
   './src/data/quests.js', './src/data/achievements.js',
   './src/core/storage.js', './src/core/economy.js', './src/core/quests.js',
   './src/core/progress.js', './src/core/game.js', './src/core/audio.js',
-  './src/render/art.js', './src/render/renderer.js',
-  './src/input/controls.js', './src/ui/ui.js',
+  './src/render/renderer.js',
+  './src/render/art/index.js', './src/render/art/helpers.js',
+  './src/render/art/buildingsA.js', './src/render/art/buildingsB.js',
+  './src/render/art/decor.js', './src/render/art/characterArt.js',
+  './src/input/controls.js',
+  './src/ui/ui.js', './src/ui/menus.js',
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()).catch(() => {}));
+  e.waitUntil(
+    caches.open(CACHE)
+      // Add files one by one: one missing file must not stop the whole cache.
+      .then((c) => Promise.all(ASSETS.map((url) => c.add(url).catch(() => null))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', (e) => {
@@ -25,12 +35,25 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET' || !req.url.startsWith(self.location.origin)) return;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('/sw.js')) return; // always get the worker from the network
   e.respondWith(
     fetch(req).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+      if (res && res.ok && res.type === 'basic') {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+      }
       return res;
-    }).catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
+    }).catch(async () => {
+      const hit = await caches.match(req);
+      if (hit) return hit;
+      if (req.mode === 'navigate') {
+        const shell = await caches.match('./index.html');
+        if (shell) return shell;
+      }
+      return Response.error();
+    })
   );
 });
