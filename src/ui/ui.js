@@ -135,21 +135,30 @@ export class UI {
     // ear (behind the head)
     blob([(k) => k.ellipse(12.6, 50, 8, 9.6, 0, 0, Math.PI * 2)], skin, 3.4);
     st((k) => k.arc(13, 50, 4, 0.9, 4.3), 'rgba(0,0,0,.3)', 2);
-    // head and overbite muzzle as one shape
-    blob([(k) => k.arc(45, 44, 33, 0, Math.PI * 2), (k) => k.ellipse(64, 56, 17, 14.6, 0, 0, Math.PI * 2)], hg, 3.6);
+    // head (slightly taller than wide) and overbite muzzle as one shape
+    blob([(k) => k.ellipse(44, 45, 31, 33.5, 0, 0, Math.PI * 2), (k) => k.ellipse(63, 58, 18, 16, 0, 0, Math.PI * 2)], hg, 3.0);
     // two hairs on top and the zigzag above the ear
-    st((k) => { k.moveTo(31, 14); k.quadraticCurveTo(34.6, 1.4, 43.6, 9.4); }, ink, 3.6);
-    st((k) => { k.moveTo(46.6, 8.8); k.quadraticCurveTo(55, 0.8, 61, 11); }, ink, 3.6);
-    st((k) => { k.moveTo(12.4, 46.4); k.lineTo(18.4, 39); k.lineTo(22.6, 46.2); k.lineTo(28.4, 39.4); k.lineTo(32.4, 46.4); k.lineTo(36.6, 40.4); }, ink, 3.2);
-    // eyes: big white ovals with pupils looking right
-    for (const [ex, ey] of [[37, 37.5], [59, 37.5]]) {
-      fs((k) => k.ellipse(ex, ey, 9.4, 13.4, 0, 0, Math.PI * 2), '#ffffff', 3.4);
-      c.beginPath(); c.ellipse(ex + 2, ey + 1, 4.3, 5.5, 0, 0, Math.PI * 2); c.fillStyle = '#14110e'; c.fill();
-      c.beginPath(); c.arc(ex + 0.5, ey - 1.4, 1.8, 0, Math.PI * 2); c.fillStyle = '#ffffff'; c.fill();
+    st((k) => { k.moveTo(33, 12.6); k.quadraticCurveTo(35.4, 1.2, 43.4, 9.8); }, ink, 2.6);
+    st((k) => { k.moveTo(46, 9.2); k.quadraticCurveTo(53.4, 1.0, 58.6, 12); }, ink, 2.6);
+    st((k) => { k.moveTo(13.4, 47.4); k.lineTo(19.4, 40); k.lineTo(23.6, 47.2); k.lineTo(29.4, 40.4); k.lineTo(33.4, 47.4); k.lineTo(37.6, 41.4); }, ink, 2.4);
+    // eyes: white ovals with pupils looking right and a half-lowered eyelid
+    for (const [ex, ey] of [[34.5, 39.5], [60, 39.5]]) {
+      const erx = 10.6, ery = 12.6;
+      fs((k) => k.ellipse(ex, ey, erx, ery, 0, 0, Math.PI * 2), '#ffffff', 2.8);
+      c.beginPath(); c.ellipse(ex + 2.2, ey + 1.2, 3.0, 3.8, 0, 0, Math.PI * 2); c.fillStyle = '#14110e'; c.fill();
+      c.save();
+      c.beginPath(); c.ellipse(ex, ey, erx - 0.2, ery - 0.2, 0, 0, Math.PI * 2); c.clip();
+      c.beginPath();
+      c.moveTo(ex - erx - 2, ey - ery * 0.3);
+      c.quadraticCurveTo(ex, ey + ery * 0.05, ex + erx + 2, ey - ery * 0.3);
+      c.lineTo(ex + erx + 2, ey - ery - 3); c.lineTo(ex - erx - 2, ey - ery - 3); c.closePath();
+      c.fillStyle = '#ffd90f'; c.fill(); c.strokeStyle = ink; c.lineWidth = 2.2; c.stroke();
+      c.restore();
+      st((k) => k.ellipse(ex, ey, erx, ery, 0, 0, Math.PI * 2), ink, 2.8);
     }
     // nose bump and mouth
-    blob([(k) => k.ellipse(79, 42.6, 8.6, 9.6, 0, 0, Math.PI * 2)], hg, 3.4);
-    st((k) => { k.moveTo(59.6, 67.4); k.quadraticCurveTo(71.6, 77.4, 83.4, 65.6); }, ink, 3.8);
+    blob([(k) => k.ellipse(77, 45, 8.2, 9.2, 0, 0, Math.PI * 2)], hg, 2.8);
+    st((k) => { k.moveTo(54.6, 70.4); k.quadraticCurveTo(68.6, 80.4, 82.4, 67.6); }, ink, 3.0);
     c.restore();
   }
 

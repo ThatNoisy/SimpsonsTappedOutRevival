@@ -5,7 +5,7 @@ export const CHARACTER_LIST = [
   {
     id: 'homer', name: 'Homer Simpson', title: 'Safety Inspector',
     unlock: { type: 'default' },
-    look: { skin: '#ffd90f', hair: 'bald', hairColor: '#6b4a2b', shirt: '#ffffff', pants: '#2f5fa8', collar: true, belly: true },
+    look: { skin: '#ffd90f', hair: 'bald', hairColor: '#6b4a2b', shirt: '#ffffff', pants: '#2f66c4', collar: true, belly: true, shortSleeves: true, shoes: '#6d6a66' },
     tasks: [
       { id: 'cleanup', name: 'Clean Up the Backyard', seconds: 60, cash: 6, xp: 2 },
       { id: 'snack', name: 'Grab a Snack', seconds: 600, cash: 20, xp: 5 },
@@ -18,7 +18,7 @@ export const CHARACTER_LIST = [
   {
     id: 'lisa', name: 'Lisa Simpson', title: 'A Student',
     unlock: { type: 'building', building: 'simpson_house', quest: 'square_one' },
-    look: { skin: '#ffd90f', hair: 'spiky_girl', hairColor: '#ffd90f', dressColor: '#ff7a59', dress: true, necklace: true, kid: true },
+    look: { skin: '#ffd90f', hair: 'spiky_girl', hairColor: '#ffd90f', dressColor: '#f4602e', dress: true, necklace: true, necklaceColor: '#ffffff', kid: true, shoes: '#e04a3a' },
     tasks: [
       { id: 'clean', name: 'Clean Up Springfield', seconds: 60, cash: 6, xp: 2, donutChance: 0.12 },
       { id: 'read', name: 'Read a Book', seconds: 600, cash: 20, xp: 5 },
@@ -31,7 +31,7 @@ export const CHARACTER_LIST = [
   {
     id: 'bart', name: 'Bart Simpson', title: 'Underachiever',
     unlock: { type: 'quest', quest: 'bart_menace' },
-    look: { skin: '#ffd90f', hair: 'spiky', hairColor: '#ffd90f', shirt: '#f58220', pants: '#3a6bc4', shorts: true, shoes: '#2f5fa8', kid: true },
+    look: { skin: '#ffd90f', hair: 'spiky', hairColor: '#ffd90f', shirt: '#f0602c', pants: '#3a6bc4', shorts: true, shortsColor: '#3a6bc4', socks: '#ffffff', shoes: '#2f6fd0', kid: true, shortSleeves: true },
     tasks: [
       { id: 'skate', name: 'Skateboard Through Town', seconds: 60, cash: 6, xp: 2 },
       { id: 'prank', name: 'Pull a Prank', seconds: 1800, cash: 45, xp: 12 },
@@ -43,7 +43,7 @@ export const CHARACTER_LIST = [
   {
     id: 'marge', name: 'Marge Simpson', title: 'Homemaker',
     unlock: { type: 'level', level: 6 },
-    look: { skin: '#ffd90f', hair: 'beehive', hairColor: '#2c7bbf', dress: true, dressColor: '#8fcf7a', necklace: true, necklaceColor: '#e8352a' },
+    look: { skin: '#ffd90f', hair: 'beehive', hairColor: '#3a70b8', dress: true, dressColor: '#8fcf7a', necklace: true, necklaceColor: '#e8352a', shoes: '#e04a3a' },
     tasks: [
       { id: 'cook', name: 'Cook Dinner', seconds: 600, cash: 20, xp: 5, building: 'simpson_house' },
       { id: 'shop', name: 'Do the Groceries', seconds: 3600, cash: 75, xp: 18, building: 'kwik_e_mart' },
@@ -54,7 +54,7 @@ export const CHARACTER_LIST = [
   {
     id: 'apu', name: 'Apu Nahasapeemapetilon', title: 'Store Owner',
     unlock: { type: 'building', building: 'kwik_e_mart', quest: 'who_needs_kwik' },
-    look: { skin: '#c68642', hair: 'short', hairColor: '#1d1d1d', shirt: '#f4f4f4', pants: '#3b3b3b', apron: '#3e9b4f', mustache: '#1d1d1d' },
+    look: { skin: '#c68642', hair: 'short', hairColor: '#1d1d1d', shirt: '#f4f4f4', pants: '#3b3b3b', apron: '#3e9b4f', mustache: '#1d1d1d', shortSleeves: true },
     tasks: [
       { id: 'restock', name: 'Restock the Shelves', seconds: 1800, cash: 45, xp: 12, building: 'kwik_e_mart' },
       { id: 'mark_up', name: 'Mark Up Prices', seconds: 14400, cash: 175, xp: 45, building: 'kwik_e_mart' },
@@ -87,7 +87,7 @@ export const CHARACTER_LIST = [
   {
     id: 'milhouse', name: 'Milhouse Van Houten', title: 'Best Friend',
     unlock: { type: 'building', building: 'van_houten_house', quest: 'thrillhouse' },
-    look: { skin: '#ffd90f', hair: 'short', hairColor: '#3b6fd4', shirt: '#e85d75', pants: '#4a6fa5', glasses: true, kid: true, shorts: true },
+    look: { skin: '#ffd90f', hair: 'short', hairColor: '#3b6fd4', shirt: '#e85d75', pants: '#4a6fa5', glasses: true, kid: true, shorts: true, shortsColor: '#4a6fa5', socks: '#ffffff', shoes: '#3a56a8', shortSleeves: true },
     tasks: [
       { id: 'library', name: 'Read Comics at the Library', seconds: 1800, cash: 45, xp: 12, building: 'springfield_library' },
       { id: 'video_games', name: 'Play Video Games', seconds: 3600, cash: 75, xp: 18 },

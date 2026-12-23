@@ -461,7 +461,7 @@ export class Renderer {
         const ch = it.ch;
         const p = P(ch.x, ch.y, 0);
         const s = this.worldToScreen(p.x, p.y);
-        const bx = s.x, by = s.y - 96 * Math.max(0.8, z) - 8;
+        const bx = s.x, by = s.y - 104 * Math.max(0.8, z) - 4;
         if (bx < -40 || bx > W + 40 || by < -40 || by > H + 40) continue;
         if (ch.state === 'done') {
           const bob = Math.sin(time * 4 + ch.x) * 2.5;
