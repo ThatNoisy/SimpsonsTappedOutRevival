@@ -18,7 +18,7 @@ export const CHARACTER_LIST = [
   {
     id: 'lisa', name: 'Lisa Simpson', title: 'A Student',
     unlock: { type: 'building', building: 'simpson_house', quest: 'square_one' },
-    look: { skin: '#ffd90f', hair: 'spiky_girl', hairColor: '#ffd90f', dressColor: '#ff7a59', dress: true, necklace: true },
+    look: { skin: '#ffd90f', hair: 'spiky_girl', hairColor: '#ffd90f', dressColor: '#ff7a59', dress: true, necklace: true, kid: true },
     tasks: [
       { id: 'clean', name: 'Clean Up Springfield', seconds: 60, cash: 6, xp: 2, donutChance: 0.12 },
       { id: 'read', name: 'Read a Book', seconds: 600, cash: 20, xp: 5 },
@@ -31,7 +31,7 @@ export const CHARACTER_LIST = [
   {
     id: 'bart', name: 'Bart Simpson', title: 'Underachiever',
     unlock: { type: 'quest', quest: 'bart_menace' },
-    look: { skin: '#ffd90f', hair: 'spiky', hairColor: '#ffd90f', shirt: '#f58220', pants: '#3a6bc4', shorts: true, shoes: '#2f5fa8' },
+    look: { skin: '#ffd90f', hair: 'spiky', hairColor: '#ffd90f', shirt: '#f58220', pants: '#3a6bc4', shorts: true, shoes: '#2f5fa8', kid: true },
     tasks: [
       { id: 'skate', name: 'Skateboard Through Town', seconds: 60, cash: 6, xp: 2 },
       { id: 'prank', name: 'Pull a Prank', seconds: 1800, cash: 45, xp: 12 },
@@ -54,7 +54,7 @@ export const CHARACTER_LIST = [
   {
     id: 'apu', name: 'Apu Nahasapeemapetilon', title: 'Store Owner',
     unlock: { type: 'building', building: 'kwik_e_mart', quest: 'who_needs_kwik' },
-    look: { skin: '#c68642', hair: 'short', hairColor: '#1d1d1d', shirt: '#f4f4f4', pants: '#3b3b3b', apron: '#3e9b4f' },
+    look: { skin: '#c68642', hair: 'short', hairColor: '#1d1d1d', shirt: '#f4f4f4', pants: '#3b3b3b', apron: '#3e9b4f', mustache: '#1d1d1d' },
     tasks: [
       { id: 'restock', name: 'Restock the Shelves', seconds: 1800, cash: 45, xp: 12, building: 'kwik_e_mart' },
       { id: 'mark_up', name: 'Mark Up Prices', seconds: 14400, cash: 175, xp: 45, building: 'kwik_e_mart' },
@@ -65,7 +65,7 @@ export const CHARACTER_LIST = [
   {
     id: 'ned', name: 'Ned Flanders', title: 'The Neighbor',
     unlock: { type: 'building', building: 'flanders_house', quest: 'evergreen_2' },
-    look: { skin: '#ffd90f', hair: 'glasses', hairColor: '#7a4a2b', shirt: '#7cc576', pants: '#6b6b6b', mustache: '#7a4a2b' },
+    look: { skin: '#ffd90f', hair: 'glasses', hairColor: '#7a4a2b', shirt: '#7cc576', pants: '#6b6b6b', mustache: '#7a4a2b', glasses: true },
     tasks: [
       { id: 'mow', name: 'Mow the Lawn', seconds: 1800, cash: 45, xp: 12 },
       { id: 'bake', name: 'Bake for the Neighbors', seconds: 3600, cash: 75, xp: 18, building: 'flanders_house' },
@@ -87,7 +87,7 @@ export const CHARACTER_LIST = [
   {
     id: 'milhouse', name: 'Milhouse Van Houten', title: 'Best Friend',
     unlock: { type: 'building', building: 'van_houten_house', quest: 'thrillhouse' },
-    look: { skin: '#ffd90f', hair: 'short', hairColor: '#3b6fd4', shirt: '#e85d75', pants: '#4a6fa5', glasses: true },
+    look: { skin: '#ffd90f', hair: 'short', hairColor: '#3b6fd4', shirt: '#e85d75', pants: '#4a6fa5', glasses: true, kid: true, shorts: true },
     tasks: [
       { id: 'library', name: 'Read Comics at the Library', seconds: 1800, cash: 45, xp: 12, building: 'springfield_library' },
       { id: 'video_games', name: 'Play Video Games', seconds: 3600, cash: 75, xp: 18 },

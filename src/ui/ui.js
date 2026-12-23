@@ -110,35 +110,47 @@ export class UI {
     const cv = this.el.avatar;
     if (!cv) return;
     const c = cv.getContext('2d');
-    c.clearRect(0, 0, cv.width, cv.height);
+    const W = cv.width, H = cv.height;
+    c.clearRect(0, 0, W, H);
+    c.save();
+    c.scale(W / 96, H / 96);
     c.lineJoin = 'round'; c.lineCap = 'round';
-    const ink = '#20232a';
-    const fs = (fill, lw) => { c.fillStyle = fill; c.fill(); if (lw) { c.strokeStyle = ink; c.lineWidth = lw; c.stroke(); } };
+    const ink = '#2a1c0e';
+    // silhouette helper: ink outline first, then the fill on top
+    const blob = (paths, fill, lw) => {
+      c.fillStyle = ink; c.strokeStyle = ink; c.lineWidth = lw * 2;
+      for (const p of paths) { c.beginPath(); p(c); c.fill(); c.stroke(); }
+      c.fillStyle = fill;
+      for (const p of paths) { c.beginPath(); p(c); c.fill(); }
+    };
+    const fs = (path, fill, lw, col = ink) => { c.beginPath(); path(c); c.fillStyle = fill; c.fill(); if (lw) { c.strokeStyle = col; c.lineWidth = lw; c.stroke(); } };
+    const st = (path, col = ink, lw = 3.6) => { c.beginPath(); path(c); c.strokeStyle = col; c.lineWidth = lw; c.stroke(); };
+    const skin = '#ffd90f';
+    const hg = c.createLinearGradient(12, 10, 82, 78);
+    hg.addColorStop(0, '#ffe95c'); hg.addColorStop(0.45, skin); hg.addColorStop(1, '#e2ae00');
     // shoulders and collar
-    c.beginPath(); c.ellipse(50, 116, 52, 40, 0, 0, Math.PI * 2); fs('#f7f7f7', 5);
-    c.beginPath(); c.moveTo(34, 82); c.lineTo(52, 102); c.lineTo(68, 82); fs('#ffffff', 4);
-    // head
-    const hg = c.createRadialGradient(40, 36, 6, 48, 50, 48);
-    hg.addColorStop(0, '#ffe95c'); hg.addColorStop(.65, '#ffd90f'); hg.addColorStop(1, '#e9b900');
-    c.beginPath(); c.arc(46, 50, 38, 0, Math.PI * 2); fs(hg, 5);
-    // ear
-    c.beginPath(); c.ellipse(10, 58, 8.4, 10, 0, 0, Math.PI * 2); fs('#ffd90f', 4.5);
-    // muzzle
-    c.beginPath(); c.ellipse(76, 68, 20, 17, 0.1, 0, Math.PI * 2); fs('#ffe04a', 4.5);
-    c.beginPath(); c.ellipse(72, 66, 15, 13, 0.1, 0, Math.PI * 2); c.fillStyle = '#ffd90f'; c.fill();
-    // hair lines on top and by the ear
-    c.strokeStyle = ink; c.lineWidth = 4.2;
-    c.beginPath(); c.moveTo(32, 17); c.quadraticCurveTo(41, 4, 52, 12); c.stroke();
-    c.beginPath(); c.moveTo(50, 11); c.quadraticCurveTo(61, 4, 69, 16); c.stroke();
-    c.beginPath(); c.moveTo(7, 42); c.lineTo(15, 35); c.lineTo(18, 43); c.lineTo(26, 36); c.lineTo(29, 44); c.stroke();
-    // eyes
-    for (const [ex, ey, px] of [[42, 42, 46.5], [66, 44, 70.5]]) {
-      c.beginPath(); c.ellipse(ex, ey, 13, 17, 0, 0, Math.PI * 2); fs('#ffffff', 4.5);
-      c.beginPath(); c.arc(px, ey + 2, 4.6, 0, Math.PI * 2); c.fillStyle = ink; c.fill();
+    blob([(k) => k.ellipse(48, 102, 46, 27, 0, 0, Math.PI * 2)], '#f6f6f6', 3.4);
+    fs((k) => { k.moveTo(31, 80); k.lineTo(48, 99); k.lineTo(64, 80); k.closePath(); }, '#ffffff', 3.2);
+    st((k) => { k.moveTo(48, 99); k.lineTo(48, 108); }, 'rgba(0,0,0,.25)', 2.4);
+    // ear (behind the head)
+    blob([(k) => k.ellipse(12.6, 50, 8, 9.6, 0, 0, Math.PI * 2)], skin, 3.4);
+    st((k) => k.arc(13, 50, 4, 0.9, 4.3), 'rgba(0,0,0,.3)', 2);
+    // head and overbite muzzle as one shape
+    blob([(k) => k.arc(45, 44, 33, 0, Math.PI * 2), (k) => k.ellipse(64, 56, 17, 14.6, 0, 0, Math.PI * 2)], hg, 3.6);
+    // two hairs on top and the zigzag above the ear
+    st((k) => { k.moveTo(31, 14); k.quadraticCurveTo(34.6, 1.4, 43.6, 9.4); }, ink, 3.6);
+    st((k) => { k.moveTo(46.6, 8.8); k.quadraticCurveTo(55, 0.8, 61, 11); }, ink, 3.6);
+    st((k) => { k.moveTo(12.4, 46.4); k.lineTo(18.4, 39); k.lineTo(22.6, 46.2); k.lineTo(28.4, 39.4); k.lineTo(32.4, 46.4); k.lineTo(36.6, 40.4); }, ink, 3.2);
+    // eyes: big white ovals with pupils looking right
+    for (const [ex, ey] of [[37, 37.5], [59, 37.5]]) {
+      fs((k) => k.ellipse(ex, ey, 9.4, 13.4, 0, 0, Math.PI * 2), '#ffffff', 3.4);
+      c.beginPath(); c.ellipse(ex + 2, ey + 1, 4.3, 5.5, 0, 0, Math.PI * 2); c.fillStyle = '#14110e'; c.fill();
+      c.beginPath(); c.arc(ex + 0.5, ey - 1.4, 1.8, 0, Math.PI * 2); c.fillStyle = '#ffffff'; c.fill();
     }
     // nose bump and mouth
-    c.beginPath(); c.ellipse(78, 54, 8, 9.5, 0, 0, Math.PI * 2); fs('#ffe04a', 4.2);
-    c.beginPath(); c.moveTo(62, 76); c.quadraticCurveTo(73, 85, 85, 74); c.strokeStyle = ink; c.lineWidth = 4.4; c.stroke();
+    blob([(k) => k.ellipse(79, 42.6, 8.6, 9.6, 0, 0, Math.PI * 2)], hg, 3.4);
+    st((k) => { k.moveTo(59.6, 67.4); k.quadraticCurveTo(71.6, 77.4, 83.4, 65.6); }, ink, 3.8);
+    c.restore();
   }
 
   _toggleMenuTab(tab) {

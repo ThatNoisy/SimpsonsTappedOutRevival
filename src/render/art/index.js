@@ -72,9 +72,9 @@ export function renderDefThumb(canvas, def, time = 0) {
 export function renderCharThumb(canvas, charDef, time = 0, state = 'idle') {
   const ctx = prep(canvas);
   if (!charDef) return;
-  const s = 0.82;
-  ctx.setTransform(s, 0, 0, s, TWID / 2, THGT - 8);
-  ctx.beginPath(); ctx.ellipse(0, 0, 13, 5.5, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,.16)'; ctx.fill();
+  const s = (charDef.look && charDef.look.kid) ? 0.6 : 0.68;
+  ctx.setTransform(s, 0, 0, s, TWID / 2, THGT - 5);
+  ctx.beginPath(); ctx.ellipse(0, 0, 15, 6, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,.16)'; ctx.fill();
   drawFigure(ctx, charDef.look || {}, {
     bob: state === 'working' ? Math.abs(Math.sin(time * 4)) * 1.2 : Math.sin(time * 2) * 0.6,
     swing: state === 'walking' ? Math.sin(time * 11) : 0,
