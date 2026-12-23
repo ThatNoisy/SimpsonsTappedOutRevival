@@ -32,22 +32,28 @@ Notes:
 - The ZIP must be a real `.zip` file. A folder of PNG files also works.
 - GitHub does not keep empty folders, so this `README.md` stays here.
 
-## ZIP bigger than 25 MB: use a GitHub Release
+## ZIP bigger than 25 MB: split it into parts
 
-A GitHub Release takes one file up to 2 GB, and the file does not go into the git
-history.
+GitHub stops a web upload of a file bigger than 25 MB. Both the inbox page and the
+Releases page have this limit. So make the ZIP into parts of 20 MB or less, then upload
+the parts to this folder like any other file.
 
-1. Open the repository on GitHub, then click **Releases** → **Draft a new release**.
-2. In **Choose a tag**, type a short name such as `assets-1`, then click **Create new tag**.
-3. In **Release title**, type a short title such as `Sprite ZIP 1`.
-4. Drag the ZIP into the box **Attach binaries by dropping them here**.
-5. Click **Publish release**.
-6. Tell me the tag name in the chat.
+With 7-Zip on Windows:
 
-I then download the ZIP from the release, unpack it in a temporary folder, sort and rename
-the files into `assets/game/...`, delete the release when it is done, and check the result
-on the live site.
+1. Right-click the ZIP, then click **7-Zip** → **Add to archive...**.
+2. Set **Archive format** to `zip`.
+3. In **Split to volumes, bytes**, type `20M`.
+4. Click **OK**. You get files such as `sprites.zip.001`, `sprites.zip.002`, `sprites.zip.003`.
+5. Upload all parts to `assets/inbox/`, then tell me their names in the chat.
 
-Other ways that also work: split the ZIP into parts of 20 MB or less and upload the parts
-to this folder, or send me a public download link (for example Google Drive, Dropbox or
-WeTransfer) in the chat.
+On macOS, in Terminal: `split -b 20m sprites.zip sprites.zip.part-` makes the parts.
+
+A simpler way: make one ZIP for each character or for each folder, if each one is under
+25 MB.
+
+I then join the parts, unpack the ZIP in a temporary folder, sort and rename the files into
+`assets/game/...`, remove the parts from the repository, and check the result on the live
+site.
+
+Another way that also works: send me a public download link (for example Google Drive,
+Dropbox or WeTransfer) in the chat.
