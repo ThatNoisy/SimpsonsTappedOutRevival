@@ -22,6 +22,7 @@ The research that came before the code is in [`research/RESEARCH.md`](research/R
 | iOS IPA | PWABuilder (signed) or the macOS workflow (unsigned) | [Build an iOS IPA](#4-build-an-ios-ipa) |
 | Windows 10/11 | `dist/SpringfieldTappedOutRevival-windows-x64.zip` → run the `.exe` | [Desktop apps](#5-desktop-apps-windows--linux) |
 | Linux | `dist/SpringfieldTappedOutRevival-linux-x64.tar.gz` → run the binary | [Desktop apps](#5-desktop-apps-windows--linux) |
+| Tip the developer (optional) | GitHub Sponsors, Ko-fi or Buy Me a Coffee — no in-game items | [GitHub](https://github.com/sponsors/ThatNoisy) · [Ko-fi](https://ko-fi.com/ThatNoisy) · [Buy Me a Coffee](https://buymeacoffee.com/ThatNoisy) |
 
 ---
 
@@ -33,7 +34,8 @@ The research that came before the code is in [`research/RESEARCH.md`](research/R
 4. [Build an iOS IPA](#4-build-an-ios-ipa)
 5. [Desktop apps (Windows + Linux)](#5-desktop-apps-windows--linux)
 6. [Run from source](#6-run-from-source)
-7. [How to play](#how-to-play)
+7. [Support this project (donations, optional)](#7-support-this-project-donations-optional)
+8. [How to play](#how-to-play)
 8. [Features](#features)
 9. [Project layout](#project-layout)
 10. [Save data](#save-data)
@@ -269,6 +271,28 @@ No install, no build step. Desktop: see section 5. Mobile: see sections 3 and 4.
 
 ---
 
+## 7. Support this project (donations, optional)
+
+The game is free, with no ads and no paid items. If you want to say thank you, you can send a
+tip. A tip never unlocks anything in the game.
+
+| Platform | Page | Setup (once, by the repository owner) |
+|---|---|---|
+| GitHub Sponsors | [github.com/sponsors/ThatNoisy](https://github.com/sponsors/ThatNoisy) | Open [github.com/sponsors](https://github.com/sponsors) and select **Join GitHub Sponsors** / **Set up GitHub Sponsors**. Add your bank account and tax details. Tips from personal accounts have 0% GitHub fee ([About GitHub Sponsors](https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors)). |
+| Buy Me a Coffee | [buymeacoffee.com/ThatNoisy](https://buymeacoffee.com/ThatNoisy) | Create a free page at [buymeacoffee.com](https://www.buymeacoffee.com/) with the page name `ThatNoisy`, then connect Stripe or PayPal in the page settings. |
+| Ko-fi | [ko-fi.com/ThatNoisy](https://ko-fi.com/ThatNoisy) | Create a free page at [ko-fi.com](https://ko-fi.com/) with the page name `ThatNoisy`, then connect PayPal or Stripe in the page settings. |
+
+Use the page name `ThatNoisy` on each platform so the links above work. A tip is between the
+donor and the platform; the game has no payment code and no server.
+
+The **Sponsor** button on the repository is set by [`.github/FUNDING.yml`](.github/FUNDING.yml)
+on the `main` branch. If the button does not show, open the repository **Settings → General →
+Features → Sponsorships → Set up sponsor button**. To use a different page name, change it on
+the matching line of `FUNDING.yml` and in the links here. To hide a platform, delete its line.
+Official guide: [Displaying a sponsor button in your repository](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository).
+
+---
+
 ## How to play
 
 | Action | Touch / mouse | Keyboard |
@@ -308,7 +332,7 @@ rewards and dialogue, 18 quests driven by real gameplay statistics (buildings bu
 roads laid, income collected, quests finished…), unlocks of characters, buildings and quests.
 
 **Economy** — cash, donuts (earned from levels, quests, achievements and daily challenges —
-no real money), building income with collection timers, Conform-o-meter (7 categories, star
+no real-money purchases; the tip links in section 7 are optional and give no in-game items), building income with collection timers, Conform-o-meter (7 categories, star
 ratings, income bonus), sale values.
 
 **Modern extras** — 19 achievements, 3 daily challenges per day that reward cash or donuts,
@@ -330,6 +354,7 @@ sw.js                 service worker (network-first, offline cache)
 icons/                generated app icons
 vercel.json           Vercel headers (manifest file type, no cache for sw.js and index.html)
 .nojekyll             empty file; stops Jekyll processing on GitHub Pages
+.github/FUNDING.yml    donation links behind the GitHub "Sponsor" button (Sponsors, Ko-fi, Buy Me a Coffee)
 .github/workflows/
   deploy-pages.yml    publishes the web version to GitHub Pages on push
   build-android.yml   builds a debug APK with Capacitor and keeps it as an artifact
@@ -407,5 +432,5 @@ late-game buildings, start with $400 and 10 donuts, newly written character dial
 * The APK, IPA and desktop workflows were not run on GitHub from this machine; the desktop
   build was produced and the Linux app was started locally. Phone builds need the steps above.
 * No cloud save; saves live on one device (use export/import to move them).
-* Single-player, local only. No EA servers, no social features, no real-money purchases.
+* Single-player, local only. No EA servers, no social features, no real-money purchases. Tips for the developer (section 7) are optional and give no in-game items.
 * The Conform-o-meter and daily challenges are simplified compared with the original.
