@@ -49,6 +49,38 @@ This is a plain static site: no build command, no output folder, no server code.
 - Use HTTPS (all these hosts do this) so the service worker and "Add to Home Screen" work.
 - After you change files in `src/`, change `CACHE` in `sw.js` (for example to `springfield-revival-v3`). Then installed copies fetch the new files.
 
+## Desktop apps (Windows and Linux)
+
+Ready-made builds are in `dist/` (not in git — they are about 100 MB each):
+
+- `dist/SpringfieldTappedOutRevival-windows-x64.zip` — Windows 10/11, 64-bit.
+  Unzip it, then start `SpringfieldTappedOutRevival.exe`.
+- `dist/SpringfieldTappedOutRevival-linux-x64.tar.gz` — Linux, 64-bit.
+  Unpack it, then start `./springfieldtappedoutrevival` inside the folder.
+
+Both are the same game in an Electron window (Chromium). The app starts a small file server
+on `127.0.0.1` only and shows the game from there, so saves (IndexedDB) and all input work
+as in a browser. Saves are kept on that computer, in the app's user-data folder
+(`%APPDATA%\springfield-tapped-out-revival` on Windows, `~/.config/springfield-tapped-out-revival` on Linux).
+Use Menu → Save → Export/Import to move a save between the browser and the desktop app.
+
+The app needs the usual desktop libraries: on Linux, `libgtk-3-0`, `libnss3`, `libasound2`,
+`libgbm1` (most desktop systems already have them). If you start the Linux app as root, add `--no-sandbox`.
+
+**Build the desktop apps yourself**
+
+```bash
+cd desktop
+npm install
+npm run build      # writes dist/*.zip and dist/*.tar.gz
+npm start          # runs the app from source (needs a display)
+```
+
+`desktop/main.js` makes the window, `desktop/server.js` serves the game files,
+`desktop/build.js` copies the game files into the app and runs Electron Packager.
+Set `SPRINGFIELD_SMOKE=<png path>` to make a build save a screenshot, print the game
+state and quit (used to check a build without a person at the screen).
+
 ## How to play
 
 | Action | Touch / mouse | Keyboard |
@@ -106,6 +138,11 @@ vercel.json           Vercel headers (manifest file type, no browser cache for s
 .nojekyll             empty file; stops Jekyll processing on GitHub Pages
 .github/workflows/deploy-pages.yml   publishes the site to GitHub Pages on push
 research/RESEARCH.md  research report (sources, mechanics, archive inventory, architecture)
+desktop/              Electron wrapper + build script for the Windows and Linux apps
+  main.js             app window, menu bar, smoke test
+  server.js           static file server on 127.0.0.1
+  build.js            packages the game for win32-x64 and linux-x64 into dist/
+.gitignore            keeps node_modules, build output and dist/ out of git
 src/
   main.js             boot, main loop, save logic, autosave, service worker
   core/

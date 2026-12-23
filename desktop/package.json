@@ -1,0 +1,19 @@
+{
+  "name": "springfield-tapped-out-revival",
+  "productName": "Springfield Tapped Out Revival",
+  "version": "1.0.0",
+  "description": "Fan revival of a town-building mobile game, desktop wrapper.",
+  "main": "main.js",
+  "private": true,
+  "author": "ThatNoisy",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.0",
+    "sharp": "^0.35.6"
+  }
+}
