@@ -429,6 +429,9 @@ put them in `assets/game/<id>/` and name them
 transparent background, and the feet stand on the bottom edge, centred. A character with
 no files keeps the drawn figure. Full list and file format: [`assets/game/README.md`](assets/game/README.md).
 
+To drop files without sorting or renaming them first, use the folder `assets/inbox/` and tell
+the assistant: the files are then sorted into `assets/game/` (see [`assets/inbox/README.md`](assets/inbox/README.md)).
+
 ## Save data
 
 * Database `tsto-revival` (IndexedDB, store `saves`). Keys: `slot:slot1`, `slot:slot2`,
