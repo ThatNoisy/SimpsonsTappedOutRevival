@@ -132,8 +132,10 @@ APK for you on GitHub's servers:
 
 1. Push the project (or open a pull request) and go to the repository's **Actions** tab.
 2. Choose **Build Android APK** → **Run workflow**. It also runs on every push to `main`.
-3. The job sets up Node 22, Java 21 (Temurin) and the Android SDK, installs Capacitor from
-   [`mobile/package.json`](mobile/package.json), runs `npx cap add android`, then `./gradlew assembleDebug`.
+3. The job sets up Node 24 and Java 21 (Temurin), installs Capacitor from
+   [`mobile/package.json`](mobile/package.json), runs `npm run add:android` (copies the game and runs
+   `npx cap add android`) and `npx cap sync android`, then `./gradlew assembleDebug`. The runner
+   already has the Android SDK.
 4. When the job is green, download **Artifacts → `SpringfieldRevival-android-debug`** (`app-debug.apk`).
 5. Copy the APK to the phone and open it (allow "Install unknown apps" for the file manager).
    It is a debug build: fine for your own phone, not for the Play Store.
@@ -195,7 +197,8 @@ Docs: [docs.pwabuilder.com](https://docs.pwabuilder.com/),
 ### B. GitHub Actions — unsigned build on a macOS runner
 
 The workflow [`.github/workflows/build-ios.yml`](.github/workflows/build-ios.yml) runs on
-`macos-latest` with Xcode: it installs Capacitor, runs `npx cap add ios`, builds with
+`macos-latest` with Xcode: it sets up Node 24, installs Capacitor, runs `npm run add:ios`
+(copies the game and runs `npx cap add ios`) and `npx cap sync ios`, builds with
 `CODE_SIGNING_ALLOWED=NO`, packs `SpringfieldRevival-unsigned.ipa` and uploads it as an artifact.
 
 - It has no signing certificate, so the `.ipa` will **not** install on a phone as it is.

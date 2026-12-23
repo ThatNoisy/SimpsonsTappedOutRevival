@@ -15,13 +15,13 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Install Capacitor and create the iOS project
         working-directory: mobile
         run: |
           npm install --no-audit --no-fund
-          npx cap add ios
+          npm run add:ios
           npx cap sync ios
 
       - name: Build without code signing
