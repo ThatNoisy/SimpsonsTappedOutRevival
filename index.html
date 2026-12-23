@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#6ec1ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Springfield: Tapped Out — Browser Revival</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="Springfield town map"></canvas>
+
+  <div id="ui">
+    <div id="hud-top">
+      <div class="hud-group">
+        <div id="level-badge" title="Level"><span id="level-num">1</span></div>
+        <div id="xp-wrap" title="Experience">
+          <div id="xp-bar"><div id="xp-fill"></div></div>
+          <div id="xp-text">0 / 40 XP</div>
+        </div>
+        <div class="pill cash" id="cash-pill" title="Cash"><span class="ico">$</span><span id="cash-val">0</span></div>
+        <div class="pill donut" id="donut-pill" title="Donuts"><span class="ico donut-ico"></span><span id="donut-val">0</span></div>
+      </div>
+      <div class="hud-group">
+        <button id="btn-menu" class="round-btn" title="Menu" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <div id="hud-bottom">
+      <div class="hud-group bottom-left">
+        <button id="btn-quests" class="cbtn">📋 Tasks <span id="quest-badge" class="badge-num">0</span></button>
+        <div id="conform" title="Conform-o-meter"><span id="conform-stars">☆☆☆☆☆</span><span id="conform-bonus">+0%</span></div>
+      </div>
+      <div class="hud-group bottom-right">
+        <button id="btn-zoom-out" class="cbtn sq" title="Zoom out" aria-label="Zoom out">−</button>
+        <button id="btn-zoom-in" class="cbtn sq" title="Zoom in" aria-label="Zoom in">+</button>
+        <button id="btn-inventory" class="cbtn" title="Inventory">📦<span class="lbl"> Inventory</span></button>
+        <button id="btn-move" class="cbtn" title="Move buildings and decorations">✥<span class="lbl"> Edit</span></button>
+        <button id="btn-build" class="cbtn primary" title="Open the shop (B)">🔨<span class="lbl"> Build</span></button>
+      </div>
+    </div>
+
+    <div id="place-bar" class="hidden">
+      <div class="place-inner">
+        <span id="place-text">Tap a spot to place</span>
+        <div class="place-btns">
+          <button id="btn-rotate" class="cbtn sq" title="Rotate (R)">⟳</button>
+          <button id="btn-place-cancel" class="cbtn danger" title="Cancel (Esc)">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="hint-bar" class="hidden"></div>
+    <div id="panel" class="sheet" aria-live="polite"></div>
+    <div id="dialog-wrap" class="hidden"><div id="dialog" role="dialog"></div></div>
+    <div id="toasts"></div>
+    <div id="save-flash">Saved</div>
+  </div>
+
+  <div id="loading">
+    <div class="load-card">
+      <div class="load-logo">SPRINGFIELD</div>
+      <div class="load-sub">Tapped Out — Browser Revival</div>
+      <div class="load-donut"></div>
+      <div id="load-text">Waking up the town…</div>
+    </div>
+  </div>
+  <noscript><div class="noscript">This game needs JavaScript. Please turn it on and reload.</div></noscript>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

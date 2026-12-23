@@ -1,0 +1,16 @@
+{
+  "name": "Springfield: Tapped Out — Browser Revival",
+  "short_name": "Springfield",
+  "description": "A fan-made browser revival of an isometric town-building game. Rebuild Springfield, send characters on jobs, complete quests and level up. Original artwork and code.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#4aa6e8",
+  "theme_color": "#6ec1ff",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
