@@ -38,6 +38,11 @@ GitHub stops a web upload of a file bigger than 25 MB. Both the inbox page and t
 Releases page have this limit. So make the ZIP into parts of 20 MB or less, then upload
 the parts to this folder like any other file.
 
+In the browser, with no install: open
+`https://thatnoisy.github.io/SimpsonsTappedOutRevival/tools/split-zip.html`, choose the ZIP,
+and click **Split**. The page makes `name.zip.001`, `name.zip.002`, ... on your computer.
+The file is not sent to any server. Upload the parts here.
+
 With 7-Zip on Windows:
 
 1. Right-click the ZIP, then click **7-Zip** → **Add to archive...**.
