@@ -33,32 +33,65 @@ export function drawDecorArt(ctx, x, y, a, time = 0, mask = 0) {
     case 'pavement': pavementTile(ctx, x, y); break;
     case 'tree_round': {
       const s = a.size || 1;
-      const col = a.colors || ['#4e9a3a', '#63b54a', '#3f8230'];
-      ctx.beginPath(); ctx.ellipse(c.x, c.y, 13 * s, 5.5 * s, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fill();
-      poly(ctx, [{ x: c.x - 3.2 * s, y: c.y }, { x: c.x - 2.4 * s, y: c.y - 14 * s }, { x: c.x + 2.4 * s, y: c.y - 14 * s }, { x: c.x + 3.2 * s, y: c.y }], '#8a5a32', INK, 1.4);
-      const circles = [[0, -26 * s, 15 * s, col[0]], [-11 * s, -18 * s, 10.5 * s, col[2]], [11 * s, -18 * s, 10.5 * s, col[2]], [-4 * s, -33 * s, 9 * s, col[1]], [6 * s, -30 * s, 8 * s, col[1]]];
-      for (const [ox, oy, r, f] of circles) {
-        ctx.beginPath(); ctx.arc(c.x + ox + sway * (r / 18), c.y + oy, r, 0, Math.PI * 2);
-        ctx.fillStyle = f; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.stroke();
-      }
-      ctx.beginPath(); ctx.arc(c.x - 3 + sway, c.y - 35 * s, 3.4 * s, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fill();
+      const col = a.colors || ['#54a33f', '#6cbd52', '#438733'];
+      // soft ground shadow
+      const sg = ctx.createRadialGradient(c.x + 4, c.y + 1, 2, c.x + 4, c.y + 1, 20 * s);
+      sg.addColorStop(0, 'rgba(0,30,0,.34)'); sg.addColorStop(1, 'rgba(0,30,0,0)');
+      ctx.beginPath(); ctx.ellipse(c.x + 4, c.y + 1, 20 * s, 8 * s, 0, 0, Math.PI * 2); ctx.fillStyle = sg; ctx.fill();
+      // trunk
+      ctx.beginPath();
+      ctx.moveTo(c.x - 3.4 * s, c.y); ctx.lineTo(c.x - 2.6 * s, c.y - 16 * s);
+      ctx.lineTo(c.x + 2.6 * s, c.y - 16 * s); ctx.lineTo(c.x + 3.4 * s, c.y); ctx.closePath();
+      ctx.fillStyle = '#8a5a32'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.8; ctx.stroke();
+      line(ctx, c.x + 0.6 * s, c.y - 13 * s, c.x + 0.9 * s, c.y - 2, 'rgba(0,0,0,.22)', 1.2);
+      // lumpy canopy in one piece
+      const cx0 = c.x + sway * 0.8, cy0 = c.y - 31 * s;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(cx0 - 19 * s, cy0 + 5 * s);
+      ctx.bezierCurveTo(cx0 - 23 * s, cy0 - 7 * s, cx0 - 15 * s, cy0 - 18 * s, cx0 - 6 * s, cy0 - 16 * s);
+      ctx.bezierCurveTo(cx0 - 3 * s, cy0 - 25 * s, cx0 + 11 * s, cy0 - 25 * s, cx0 + 13 * s, cy0 - 15 * s);
+      ctx.bezierCurveTo(cx0 + 23 * s, cy0 - 15 * s, cx0 + 26 * s, cy0 - 2 * s, cx0 + 20 * s, cy0 + 5 * s);
+      ctx.bezierCurveTo(cx0 + 22 * s, cy0 + 14 * s, cx0 + 9 * s, cy0 + 19 * s, cx0 + 2 * s, cy0 + 14 * s);
+      ctx.bezierCurveTo(cx0 - 5 * s, cy0 + 21 * s, cx0 - 18 * s, cy0 + 16 * s, cx0 - 19 * s, cy0 + 5 * s);
+      ctx.closePath();
+      const cg = ctx.createRadialGradient(cx0 - 7 * s, cy0 - 10 * s, 2, cx0, cy0, 26 * s);
+      cg.addColorStop(0, col[1]); cg.addColorStop(0.55, col[0]); cg.addColorStop(1, col[2]);
+      ctx.fillStyle = cg; ctx.fill();
+      ctx.strokeStyle = INK; ctx.lineWidth = 2.2; ctx.lineJoin = 'round'; ctx.stroke();
+      // leaf clumps and shine
+      ctx.save(); ctx.clip();
+      ctx.beginPath(); ctx.ellipse(cx0 - 7 * s, cy0 - 11 * s, 8 * s, 5 * s, -0.5, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fill();
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(cx0 - 11 * s, cy0 - 6 * s, 3 * s, 0.8, 2.6); ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx0 + 6 * s, cy0 + 6 * s, 3.4 * s, 0.5, 2.4); ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 1.6; ctx.stroke();
       break;
     }
     case 'tree_pine': {
       const col = a.colors || ['#2f7d4a', '#3f9a5c', '#25633a'];
-      ctx.beginPath(); ctx.ellipse(c.x, c.y, 11, 4.5, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fill();
-      poly(ctx, [{ x: c.x - 2.6, y: c.y }, { x: c.x - 2, y: c.y - 10 }, { x: c.x + 2, y: c.y - 10 }, { x: c.x + 2.6, y: c.y }], '#6b4a2b', INK, 1.3);
-      const tiers = [[-10, 22, 22], [-26, 18, 20], [-42, 13, 18]];
+      const sg = ctx.createRadialGradient(c.x + 3, c.y + 1, 2, c.x + 3, c.y + 1, 16);
+      sg.addColorStop(0, 'rgba(0,30,0,.32)'); sg.addColorStop(1, 'rgba(0,30,0,0)');
+      ctx.beginPath(); ctx.ellipse(c.x + 3, c.y + 1, 16, 6, 0, 0, Math.PI * 2); ctx.fillStyle = sg; ctx.fill();
+      poly(ctx, [{ x: c.x - 3, y: c.y }, { x: c.x - 2.2, y: c.y - 11 }, { x: c.x + 2.2, y: c.y - 11 }, { x: c.x + 3, y: c.y }], '#7a5230', INK, 1.7);
+      const tiers = [[-9, 23, 24], [-25, 19, 22], [-41, 14, 20]];
       tiers.forEach(([oy, half, h], i) => {
-        const dx = sway * (0.4 + i * 0.3);
-        poly(ctx, [{ x: c.x + dx, y: c.y + oy - h }, { x: c.x + half, y: c.y + oy }, { x: c.x - half, y: c.y + oy }], col[i === 1 ? 0 : i === 0 ? 2 : 1], INK, 1.5);
+        const dx = sway * (0.35 + i * 0.3);
+        const tip = { x: c.x + dx, y: c.y + oy - h }, l = { x: c.x + dx - half, y: c.y + oy }, r = { x: c.x + dx + half, y: c.y + oy };
+        // shaded left half, lit right half
+        const g = ctx.createLinearGradient(l.x, 0, r.x, 0);
+        g.addColorStop(0, col[2]); g.addColorStop(0.45, col[0]); g.addColorStop(1, col[1]);
+        poly(ctx, [tip, r, l], g, INK, 2.0);
+        ctx.beginPath(); ctx.moveTo(tip.x, tip.y + 4); ctx.lineTo(tip.x - half * 0.36, tip.y + h * 0.72);
+        ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.lineWidth = 1.8; ctx.lineCap = 'round'; ctx.stroke();
       });
       break;
     }
     case 'bush': {
-      for (const [ox, oy, r, f] of [[0, -9, 10, '#4e9a3a'], [-9, -6, 7.5, '#3f8230'], [9, -6, 7.5, '#3f8230'], [-2, -13, 6.5, '#63b54a']]) {
-        ctx.beginPath(); ctx.arc(c.x + ox, c.y + oy, r, 0, Math.PI * 2); ctx.fillStyle = f; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.stroke();
+      const blobs = [[0, -11, 11, '#54a33f'], [-10, -7, 8.5, '#438733'], [10, -7, 8.5, '#438733'], [-3, -17, 8, '#6cbd52'], [6, -15, 6.5, '#61b649']];
+      for (const [ox, oy, r, f] of blobs) {
+        ctx.beginPath(); ctx.arc(c.x + ox, c.y + oy, r, 0, Math.PI * 2); ctx.fillStyle = f; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.8; ctx.stroke();
       }
+      ctx.beginPath(); ctx.arc(c.x - 5, c.y - 19, 2.6, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fill();
       break;
     }
     case 'flowers': {

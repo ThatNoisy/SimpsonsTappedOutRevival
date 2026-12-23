@@ -1,6 +1,6 @@
 // Service worker: caches the app shell so the game starts offline after the first visit.
 // All paths are relative, so this works in a domain root and in a sub-folder (GitHub Pages).
-const CACHE = 'springfield-revival-v3';
+const CACHE = 'springfield-revival-v4';
 const ASSETS = [
   './', './index.html', './styles.css', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
@@ -40,7 +40,7 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('/sw.js')) return; // always get the worker from the network
   e.respondWith(
-    fetch(req).then((res) => {
+    fetch(req, { cache: 'no-cache' }).then((res) => {
       if (res && res.ok && res.type === 'basic') {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});

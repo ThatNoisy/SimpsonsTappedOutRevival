@@ -1,0 +1,47 @@
+name: Build desktop apps
+
+# Makes the Windows and Linux desktop app archives (same output as
+# "cd desktop && npm install && npm run build") and keeps them as artifacts.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'index.html'
+      - 'styles.css'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+      - 'icons/**'
+      - 'desktop/**'
+      - '.github/workflows/build-desktop.yml'
+
+jobs:
+  desktop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install and build
+        working-directory: desktop
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+
+      - name: Upload Windows app
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpringfieldTappedOutRevival-windows-x64
+          path: dist/SpringfieldTappedOutRevival-windows-x64.zip
+          if-no-files-found: error
+
+      - name: Upload Linux app
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpringfieldTappedOutRevival-linux-x64
+          path: dist/SpringfieldTappedOutRevival-linux-x64.tar.gz
+          if-no-files-found: error

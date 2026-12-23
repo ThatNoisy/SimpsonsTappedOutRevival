@@ -192,7 +192,7 @@ export class UI {
 
   // ================= panel plumbing =================
   _shell(title, bodyHtml) {
-    return `<div class="sheet-head"><div class="sheet-title">${title}</div><button class="x-btn" data-action="close" aria-label="Close">✕</button></div><div class="sheet-body">${bodyHtml}</div>`;
+    return `<div class="sheet-head"><div class="sheet-title">${title}</div><button class="x-btn" data-action="close" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div><div class="sheet-body">${bodyHtml}</div>`;
   }
 
   _openPanel(kind, html) {
@@ -268,7 +268,7 @@ export class UI {
         <option value="level">Unlock level</option>
       </select>
     </div>`;
-    this._openPanel('shop', this._shell('🔨 Build', tabs + search + '<div id="shop-grid" class="cards"></div>'));
+    this._openPanel('shop', this._shell('<svg class="ic" viewBox="0 0 24 24"><use href="#i-hammer"/></svg> Build', tabs + search + '<div id="shop-grid" class="cards"></div>'));
     const sel = this.el.panel.querySelector('#shop-sort');
     if (sel) sel.value = this.shopSort;
     this._fillShopGrid();
@@ -335,7 +335,7 @@ export class UI {
   showInventory() {
     this.renderer.selectedUid = 0; this.renderer.selectedChar = 0;
     const head = `<div class="search-row" style="padding-top:6px"><input id="inv-search" type="search" placeholder="Search your inventory and town…" value="${esc(this.invQuery)}" autocomplete="off"></div>`;
-    this._openPanel('inventory', this._shell('📦 Inventory', head + '<div id="inv-body"></div>'));
+    this._openPanel('inventory', this._shell('<svg class="ic" viewBox="0 0 24 24"><use href="#i-box"/></svg> Inventory', head + '<div id="inv-body"></div>'));
     this._fillInventory();
   }
 
@@ -383,7 +383,7 @@ export class UI {
 
   showQuests() {
     this.renderer.selectedUid = 0; this.renderer.selectedChar = 0;
-    this._openPanel('quests', this._shell('📋 Tasks', this._questsBody()));
+    this._openPanel('quests', this._shell('<svg class="ic" viewBox="0 0 24 24"><use href="#i-tasks"/></svg> Tasks', this._questsBody()));
   }
 
   _questsBody() {
@@ -422,7 +422,7 @@ export class UI {
         <span class="jr"><span class="cash">$${fmtNum(t.cash)}</span><br><span class="xp">${fmtNum(t.xp)} XP</span></span>
       </div>`;
     }
-    const html = `<div class="sheet-head"><div class="sheet-title">${esc(def.name)}</div><button class="x-btn" data-action="close" aria-label="Close">✕</button></div>
+    const html = `<div class="sheet-head"><div class="sheet-title">${esc(def.name)}</div><button class="x-btn" data-action="close" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
       <div class="sheet-body">
         <div class="detail">
           <canvas id="ch-canvas" width="128" height="84"></canvas>
@@ -487,7 +487,7 @@ export class UI {
     const income = def.income
       ? `Every ${fmtTime(def.income.interval)}: <b>$${fmtNum(def.income.cash)}</b> + <b>${fmtNum(def.income.xp)} XP</b> (before Conform bonus)`
       : (def.kind === 'building' ? 'No regular income.' : esc(def.desc || ''));
-    const html = `<div class="sheet-head"><div class="sheet-title">${esc(def.name)}</div><button class="x-btn" data-action="close" aria-label="Close">✕</button></div>
+    const html = `<div class="sheet-head"><div class="sheet-title">${esc(def.name)}</div><button class="x-btn" data-action="close" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
       <div class="sheet-body">
         <div class="detail">
           <canvas id="b-canvas" width="128" height="84" data-def="${def.id}"></canvas>
@@ -556,12 +556,12 @@ export class UI {
       this.slotsMeta = map;
     } catch { this.slotsMeta = {}; }
     this.activeSlot = await this.storage.getActiveSlot();
-    this._openPanel('menu', this._shell('☰ Menu', menuTabsHtml(this.menuTab) + `<div id="menu-body">${menuBody(this, this.menuTab)}</div>`));
+    this._openPanel('menu', this._shell('<svg class="ic" viewBox="0 0 24 24"><use href="#i-menu"/></svg> Menu', menuTabsHtml(this.menuTab) + `<div id="menu-body">${menuBody(this, this.menuTab)}</div>`));
   }
 
   rerenderMenu() {
     if (this.panelKind !== 'menu') return;
-    this.el.panel.innerHTML = this._shell('☰ Menu', menuTabsHtml(this.menuTab) + `<div id="menu-body">${menuBody(this, this.menuTab)}</div>`);
+    this.el.panel.innerHTML = this._shell('<svg class="ic" viewBox="0 0 24 24"><use href="#i-menu"/></svg> Menu', menuTabsHtml(this.menuTab) + `<div id="menu-body">${menuBody(this, this.menuTab)}</div>`);
   }
 
   // ================= place bar =================

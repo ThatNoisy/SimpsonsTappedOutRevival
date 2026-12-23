@@ -3,7 +3,7 @@
 import { BUILDINGS, footprint, CONFORM_CATS } from '../data/buildings.js';
 import { CHARACTERS } from '../data/characters.js';
 import { QUEST_MAP } from '../data/quests.js';
-import { P, INK, hash2, rng } from './art/helpers.js';
+import { P, INK, hash2, rng, diamond, shade } from './art/helpers.js';
 import { drawObject, drawBuildingArt, drawCharacterWorld } from './art/index.js';
 import { drawDecorArt } from './art/decor.js';
 import { fmtTime, fmtNum } from '../core/economy.js';
@@ -111,55 +111,74 @@ export class Renderer {
     const c = t.getContext('2d');
     c.setTransform(1, 0, 0, 1, -minWx, -minWy);
     c.lineJoin = 'round'; c.lineCap = 'round';
-    // outer wilderness
+    // outer wilderness: soft green meadow that fades darker to the far edges
     const bg = c.createLinearGradient(0, minWy, 0, maxWy);
-    bg.addColorStop(0, '#4f9438'); bg.addColorStop(1, '#3f7f2d');
+    bg.addColorStop(0, '#4c9a3c'); bg.addColorStop(0.45, '#438d35'); bg.addColorStop(1, '#357a2c');
     c.fillStyle = bg; c.fillRect(minWx, minWy, t.width, t.height);
-    // scattered outer terrain patches
+    // big soft light and dark patches of meadow
     const rand = rng(1337 + w * 31 + h);
-    for (let i = 0; i < 90; i++) {
+    for (let i = 0; i < 120; i++) {
       const tx = -4 + rand() * (w + 8), ty = -4 + rand() * (h + 8);
       const p = P(tx, ty);
-      c.beginPath(); c.ellipse(p.x, p.y, 20 + rand() * 60, 10 + rand() * 30, 0, 0, Math.PI * 2);
-      c.fillStyle = rand() > 0.5 ? 'rgba(255,255,255,.045)' : 'rgba(0,0,0,.06)'; c.fill();
+      c.beginPath(); c.ellipse(p.x, p.y, 24 + rand() * 70, 12 + rand() * 34, 0, 0, Math.PI * 2);
+      c.fillStyle = rand() > 0.5 ? 'rgba(255,255,220,.055)' : 'rgba(0,40,0,.07)'; c.fill();
     }
-    // outer trees (outside the playable grid)
-    const trees = ['tree_round', 'tree_pine', 'bush', 'tree_round'];
+    // outer forest (outside the playable grid), drawn back to front
+    const trees = ['tree_round', 'tree_pine', 'bush', 'tree_round', 'tree_pine', 'bush'];
+    const outer = [];
     for (let ty = -3; ty < h + 3; ty++) {
       for (let tx = -3; tx < w + 3; tx++) {
         if (tx >= 0 && ty >= 0 && tx < w && ty < h) continue;
         const r = hash2(tx * 7 + 11, ty * 13 + 5);
         const edge = Math.max(0, Math.abs(tx + 0.5 - w / 2) - w / 2, Math.abs(ty + 0.5 - h / 2) - h / 2);
         if (edge > 2.9) continue;
-        if (r < 0.3 - edge * 0.06) {
+        // denser close to the town, thinner at the far rim
+        const dens = 0.5 - edge * 0.11;
+        if (r < dens) {
           const kind = trees[Math.floor(r * 1000) % trees.length];
-          const pal = kind === 'tree_pine' ? { kind, colors: ['#2f7d4a', '#3f9a5c', '#25633a'] }
-            : kind === 'bush' ? { kind }
-            : { kind, size: 0.9 + r, colors: ['#4e9a3a', '#63b54a', '#3f8230'] };
-          drawDecorArt(c, tx, ty, pal, 0, 0);
+          const jx = tx + 0.5 + (hash2(tx + 3, ty + 9) - 0.5) * 0.7;
+          const jy = ty + 0.5 + (hash2(tx + 17, ty + 5) - 0.5) * 0.7;
+          outer.push({ kind, r, jx, jy, depth: jx + jy });
         }
       }
     }
-    // playable grass tiles
-    const grass = ['#7cc44a', '#76bd46', '#81c94f', '#72b943'];
+    outer.sort((a, b) => a.depth - b.depth);
+    for (const o of outer) {
+      const pal = o.kind === 'tree_pine' ? { kind: 'tree_pine', colors: ['#2f7d4a', '#3f9a5c', '#25633a'] }
+        : o.kind === 'bush' ? { kind: 'bush' }
+        : { kind: 'tree_round', size: 1.05 + o.r * 1.3, colors: ['#54a33f', '#6cbd52', '#438733'] };
+      drawDecorArt(c, o.jx - 0.5, o.jy - 0.5, pal, 0, 0);
+    }
+    // playable grass: bright lawn with soft mowing stripes and small details
     for (let ty = 0; ty < h; ty++) {
       for (let tx = 0; tx < w; tx++) {
         const r = hash2(tx + 101, ty + 37);
+        const stripe = ((tx + ty) & 3) < 2 ? 1.03 : 0.968;
+        const tone = shade(['#80cb4d', '#7ec94b', '#82cd50', '#7dc84a'][Math.floor(r * 4) % 4], stripe);
         const p0 = P(tx, ty), p1 = P(tx + 1, ty), p2 = P(tx + 1, ty + 1), p3 = P(tx, ty + 1);
         c.beginPath(); c.moveTo(p0.x, p0.y); c.lineTo(p1.x, p1.y); c.lineTo(p2.x, p2.y); c.lineTo(p3.x, p3.y); c.closePath();
-        c.fillStyle = grass[Math.floor(r * 4) % 4]; c.fill();
-        if (r > 0.86) {
+        c.fillStyle = tone; c.fill();
+        // soft tile edge so the lawn reads as a patchwork, not a wire grid
+        c.strokeStyle = 'rgba(40,110,30,.13)'; c.lineWidth = 1; c.stroke();
+        if (r > 0.84) {
           // grass tufts
-          const q = P(tx + 0.3 + (r - 0.86) * 4, ty + 0.35, 0);
-          c.strokeStyle = 'rgba(47,107,35,.5)'; c.lineWidth = 1.4;
-          c.beginPath(); c.moveTo(q.x - 3, q.y); c.lineTo(q.x - 4, q.y - 4); c.moveTo(q.x, q.y + 1); c.lineTo(q.x, q.y - 5); c.moveTo(q.x + 3, q.y); c.lineTo(q.x + 4, q.y - 4); c.stroke();
+          const q = P(tx + 0.3 + (r - 0.84) * 5, ty + 0.3 + ((r * 7) % 1) * 0.35, 0);
+          c.strokeStyle = 'rgba(42,112,32,.5)'; c.lineWidth = 1.5;
+          c.beginPath(); c.moveTo(q.x - 3, q.y); c.lineTo(q.x - 4.4, q.y - 4); c.moveTo(q.x, q.y + 1); c.lineTo(q.x, q.y - 5); c.moveTo(q.x + 3, q.y); c.lineTo(q.x + 4.4, q.y - 4); c.stroke();
+        } else if (r < 0.07) {
+          // tiny clover flowers
+          const q = P(tx + 0.3 + r * 6, ty + 0.35 + ((r * 11) % 1) * 0.3, 1.5);
+          c.beginPath(); c.arc(q.x, q.y, 1.9, 0, Math.PI * 2);
+          c.fillStyle = r < 0.035 ? '#fff6b0' : '#ffffff'; c.fill();
+          c.fillStyle = '#ffb300'; c.beginPath(); c.arc(q.x, q.y, 0.8, 0, Math.PI * 2); c.fill();
         }
       }
     }
-    // grid border
+    // soft inner shade on the north edges of the lawn
+    // grid border: thick cartoon outline + lighter rim
     c.beginPath(); c.moveTo(P(0, 0).x, P(0, 0).y); c.lineTo(P(w, 0).x, P(w, 0).y); c.lineTo(P(w, h).x, P(w, h).y); c.lineTo(P(0, h).x, P(0, h).y); c.closePath();
-    c.strokeStyle = 'rgba(38,84,24,.85)'; c.lineWidth = 4; c.stroke();
-    c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 1.5; c.stroke();
+    c.strokeStyle = 'rgba(34,86,26,.9)'; c.lineWidth = 5; c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 1.6; c.stroke();
     // roads / pavement (with auto-connecting lane lines)
     this._roadCells = new Map();
     for (const o of game.state.objects) {
@@ -215,13 +234,27 @@ export class Renderer {
     const W = this.view.w, H = this.view.h, z = this.cam.zoom, dpr = this.dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#6ec1ff';
+    // sky behind the floating town
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#7cc9ff'); sky.addColorStop(0.55, '#a8ddff'); sky.addColorStop(1, '#8ed2ff');
+    ctx.fillStyle = sky;
     ctx.fillRect(0, 0, W, H);
+    this.drawClouds(ctx, time, W, H);
 
-    // terrain layer
+    // terrain layer: a floating island with a soil rim and rounded corners
     const ox = this.cam.x + this.terrainOffset.x * z, oy = this.cam.y + this.terrainOffset.y * z;
+    const tw = this.terrain.width * z, th = this.terrain.height * z;
+    const rad = Math.min(150 * z + 40, tw / 3, th / 3);
+    ctx.save();
+    ctx.beginPath(); this.roundRect(ctx, ox - 6 * z, oy - 6 * z, tw + 12 * z, th + 30 * z, rad); ctx.fillStyle = '#5d8f3a'; ctx.fill();
+    ctx.beginPath(); this.roundRect(ctx, ox - 12 * z, oy - 12 * z, tw + 24 * z, th + 22 * z, rad + 8 * z); ctx.fillStyle = '#8a6a3f'; ctx.fill();
+    ctx.beginPath(); this.roundRect(ctx, ox - 6 * z, oy - 6 * z, tw + 12 * z, th + 12 * z, rad); ctx.fillStyle = '#a8834b'; ctx.fill();
+    ctx.restore();
+    ctx.save();
+    ctx.beginPath(); this.roundRect(ctx, ox, oy, tw, th, rad); ctx.clip();
     ctx.imageSmoothingEnabled = z < 1;
-    ctx.drawImage(this.terrain, ox, oy, this.terrain.width * z, this.terrain.height * z);
+    ctx.drawImage(this.terrain, ox, oy, tw, th);
+    ctx.restore();
 
     // world transform
     ctx.setTransform(dpr * z, 0, 0, dpr * z, dpr * this.cam.x, dpr * this.cam.y);
@@ -259,7 +292,7 @@ export class Renderer {
         const o = it.o;
         if (o.state === 'building' && it.def.kind === 'building') {
           // construction: scaffold look - draw building faded with barrier
-          ctx.save(); ctx.globalAlpha = 0.55;
+          ctx.save(); ctx.globalAlpha = 0.5;
           drawObject(ctx, it.def, o, time, { mask: 0 });
           ctx.restore();
           this.drawConstruction(ctx, o, it.def, now, time);
@@ -380,6 +413,8 @@ export class Renderer {
 
   drawConstruction(ctx, o, def, now, time) {
     const [fw, fd] = footprint(def, o.rot || 0);
+    // dirt lot
+    diamond(ctx, o.x, o.y, fw, fd, 'rgba(150,112,66,.5)', 'rgba(90,62,32,.6)', 2);
     // yellow/black barrier around the footprint
     const p = P(o.x, o.y + fd, 0), p2 = P(o.x + fw, o.y + fd, 0);
     const seg = 6;
@@ -426,13 +461,54 @@ export class Renderer {
     ctx.restore();
   }
 
+  drawClouds(ctx, time, W, H) {
+    const clouds = [
+      [-0.08, 0.10, 1.15, 0.6], [0.62, 0.04, 0.95, 0.8], [0.1, 0.86, 1.05, 0.45],
+      [0.8, 0.78, 1.25, 0.55], [0.36, 0.3, 0.72, 0.9], [0.55, 0.55, 0.68, 0.35],
+    ];
+    ctx.save();
+    for (const [fx, fy, sc, sp] of clouds) {
+      const span = W + 300 * sc;
+      const x = ((fx * span + time * 7 * sp) % span) - 150 * sc;
+      const y = fy * H;
+      const s = sc * (0.9 + 0.25 * Math.min(1, Math.max(0, 1.1 - this.cam.zoom)));
+      ctx.globalAlpha = 0.86;
+      ctx.fillStyle = '#ffffff';
+      const puffs = [[-44, 2, 26], [-16, -12, 32], [16, -8, 30], [44, 2, 24], [0, 6, 30]];
+      ctx.beginPath();
+      for (const [dx, dy, r] of puffs) {
+        ctx.moveTo(x + dx * s + r * s, y + dy * s);
+        ctx.arc(x + dx * s, y + dy * s, r * s, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      ctx.fillStyle = 'rgba(150,200,240,.45)';
+      ctx.beginPath();
+      ctx.ellipse(x, y + 14 * s, 58 * s, 10 * s, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
   drawBubble(ctx, x, y, r, fill, icon, iconCol) {
     ctx.save();
-    ctx.beginPath(); ctx.arc(x, y, r + 2.5, 0, Math.PI * 2); ctx.fillStyle = INK; ctx.fill();
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill();
-    ctx.beginPath(); ctx.arc(x - r * 0.3, y - r * 0.35, r * 0.42, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fill();
+    // pointer
+    ctx.beginPath(); ctx.moveTo(x - r * 0.45, y + r * 0.75); ctx.lineTo(x, y + r * 1.55); ctx.lineTo(x + r * 0.45, y + r * 0.75); ctx.closePath();
+    ctx.fillStyle = INK; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x - r * 0.26, y + r * 0.78); ctx.lineTo(x, y + r * 1.28); ctx.lineTo(x + r * 0.26, y + r * 0.78); ctx.closePath();
+    ctx.fillStyle = fill; ctx.fill();
+    // badge
+    ctx.beginPath(); ctx.arc(x, y, r + 3, 0, Math.PI * 2); ctx.fillStyle = INK; ctx.fill();
+    const g = ctx.createLinearGradient(x, y - r, x, y + r);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(0.35, fill);
+    g.addColorStop(1, fill);
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
+    // gloss
+    ctx.beginPath(); ctx.ellipse(x - r * 0.22, y - r * 0.42, r * 0.55, r * 0.3, -0.4, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fill();
     ctx.font = `900 ${Math.round(r * 1.45)}px ${FONT}`;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineJoin = 'round';
+    if (icon === '$') ctx.strokeText(icon, x, y + 1);
     ctx.fillStyle = iconCol; ctx.fillText(icon, x, y + 1);
     ctx.restore();
   }

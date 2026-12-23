@@ -31,7 +31,7 @@ export const CHARACTER_LIST = [
   {
     id: 'bart', name: 'Bart Simpson', title: 'Underachiever',
     unlock: { type: 'quest', quest: 'bart_menace' },
-    look: { skin: '#ffd90f', hair: 'spiky', hairColor: '#ffd90f', shirt: '#f58220', pants: '#3a6bc4' },
+    look: { skin: '#ffd90f', hair: 'spiky', hairColor: '#ffd90f', shirt: '#f58220', pants: '#3a6bc4', shorts: true, shoes: '#2f5fa8' },
     tasks: [
       { id: 'skate', name: 'Skateboard Through Town', seconds: 60, cash: 6, xp: 2 },
       { id: 'prank', name: 'Pull a Prank', seconds: 1800, cash: 45, xp: 12 },
@@ -43,7 +43,7 @@ export const CHARACTER_LIST = [
   {
     id: 'marge', name: 'Marge Simpson', title: 'Homemaker',
     unlock: { type: 'level', level: 6 },
-    look: { skin: '#ffd90f', hair: 'beehive', hairColor: '#2c7bbf', dress: true, dressColor: '#8fcf7a', necklace: true },
+    look: { skin: '#ffd90f', hair: 'beehive', hairColor: '#2c7bbf', dress: true, dressColor: '#8fcf7a', necklace: true, necklaceColor: '#e8352a' },
     tasks: [
       { id: 'cook', name: 'Cook Dinner', seconds: 600, cash: 20, xp: 5, building: 'simpson_house' },
       { id: 'shop', name: 'Do the Groceries', seconds: 3600, cash: 75, xp: 18, building: 'kwik_e_mart' },

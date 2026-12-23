@@ -57,7 +57,7 @@ export function boxIso(ctx, x, y, w, d, h, cols, opts = {}) {
   const z = opts.z || 0, o = {};
   const A = P(x, y, z + h), B = P(x + w, y, z + h), C = P(x + w, y + d, z + h), D = P(x, y + d, z + h);
   const B0 = P(x + w, y, z), C0 = P(x + w, y + d, z), D0 = P(x, y + d, z);
-  const st = cols.stroke || INK, lw = opts.lw || 1.6;
+  const st = cols.stroke || INK, lw = opts.lw || 2.1;
   if (!opts.noLeft) poly(ctx, [D0, C0, C, D], cols.left, st, lw);
   if (!opts.noRight) poly(ctx, [C0, B0, B, C], cols.right, st, lw);
   if (!opts.noTop) poly(ctx, [A, B, C, D], cols.top, st, lw);
@@ -69,10 +69,29 @@ export function gableBox(ctx, x, y, w, d, h, roofH, cols, roofCol, gableCol) {
   const xF = x + w, yF = y + d, midY = y + d / 2;
   boxIso(ctx, x, y, w, d, h, cols, { noTop: true });
   const R1 = P(x, midY, h + roofH), R2 = P(xF, midY, h + roofH);
-  poly(ctx, [P(xF, y, h), P(xF, yF, h), R2], gableCol || shade(roofCol, 0.8), INK, 1.6);
-  poly(ctx, [P(x, yF, h), P(xF, yF, h), R2, R1], roofCol, INK, 1.8);
-  const a = P(x + w * 0.1, yF - d * 0.12, h + roofH * 0.22), b = P(xF - w * 0.1, yF - d * 0.12, h + roofH * 0.22);
-  line(ctx, a.x, a.y, b.x, b.y, shade(roofCol, 1.3), 1.2);
+  poly(ctx, [P(xF, y, h), P(xF, yF, h), R2], gableCol || shade(roofCol, 0.8), INK, 2.1);
+  poly(ctx, [P(x, yF, h), P(xF, yF, h), R2, R1], roofCol, INK, 2.3);
+  // shingle rows on the roof
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(P(x, yF, h).x, P(x, yF, h).y); ctx.lineTo(P(xF, yF, h).x, P(xF, yF, h).y); ctx.lineTo(R2.x, R2.y); ctx.lineTo(R1.x, R1.y); ctx.closePath(); ctx.clip();
+  for (let i = 1; i <= 3; i++) {
+    const f = i / 4;
+    const zz = h + roofH * f;
+    const yy = yF - (d / 2) * f;
+    const a = P(x, yy, zz), b = P(xF, yy, zz);
+    line(ctx, a.x, a.y, b.x, b.y, 'rgba(0,0,0,.16)', 1.1);
+  }
+  for (let i = 1; i < 6; i++) {
+    const fx = x + (w * i) / 6;
+    const a = P(fx, yF, h), b = P(fx, midY, h + roofH);
+    line(ctx, a.x, a.y, b.x, b.y, 'rgba(0,0,0,.09)', 1);
+  }
+  ctx.restore();
+  // sun-lit ridge and eave highlight
+  const a2 = P(x + w * 0.05, yF, h + 1.5), b2 = P(xF - w * 0.05, yF, h + 1.5);
+  line(ctx, a2.x, a2.y, b2.x, b2.y, shade(roofCol, 1.32), 1.8);
+  const r1 = P(x + w * 0.08, midY, h + roofH + 0.5), r2 = P(xF - w * 0.08, midY, h + roofH + 0.5);
+  line(ctx, r1.x, r1.y, r2.x, r2.y, shade(roofCol, 1.45), 1.6);
   return { R1, R2, xF, yF };
 }
 
@@ -103,12 +122,30 @@ export function textL(ctx, xPlane, yMid, zBase, text, opts = {}) {
 }
 
 export function winR(ctx, yp, x0, x1, z0, z1, glass = '#bfe6ff') {
-  wallR(ctx, yp, x0, x1, z0, z1, glass, '#ffffff', 2.4);
-  wallR(ctx, yp, (x0 + x1) / 2 - 0.02, (x0 + x1) / 2 + 0.02, z0, z1, '#ffffff');
+  const g = ctx.createLinearGradient(0, P(x0, yp, z1).y, 0, P(x0, yp, z0).y);
+  g.addColorStop(0, shade(glass, 1.06)); g.addColorStop(0.55, glass); g.addColorStop(1, shade(glass, 0.78));
+  wallR(ctx, yp, x0, x1, z0, z1, shade(glass, 0.62), INK, 3.4);
+  wallR(ctx, yp, x0 + 0.02, x1 - 0.02, z0 + 0.6, z1 - 0.6, g, null);
+  // diagonal shine
+  ctx.save();
+  const a = P(x0, yp, z1), b = P(x1, yp, z0);
+  ctx.beginPath(); ctx.rect(Math.min(a.x, b.x), Math.min(a.y, b.y), Math.abs(b.x - a.x), Math.abs(b.y - a.y)); ctx.clip();
+  line(ctx, (a.x + b.x) / 2 - 6, a.y, (a.x + b.x) / 2 + 3, a.y + 9, 'rgba(255,255,255,.55)', 2.4);
+  line(ctx, (a.x + b.x) / 2 + 1, a.y, (a.x + b.x) / 2 + 7, a.y + 6, 'rgba(255,255,255,.4)', 1.6);
+  ctx.restore();
+  wallR(ctx, yp, (x0 + x1) / 2 - 0.022, (x0 + x1) / 2 + 0.022, z0, z1, '#ffffff');
 }
 export function winL(ctx, xp, y0, y1, z0, z1, glass = '#bfe6ff') {
-  wallL(ctx, xp, y0, y1, z0, z1, glass, '#ffffff', 2.4);
-  wallL(ctx, xp, (y0 + y1) / 2 - 0.02, (y0 + y1) / 2 + 0.02, z0, z1, '#ffffff');
+  const g = ctx.createLinearGradient(0, P(xp, y0, z1).y, 0, P(xp, y0, z0).y);
+  g.addColorStop(0, shade(glass, 1.06)); g.addColorStop(0.55, glass); g.addColorStop(1, shade(glass, 0.78));
+  wallL(ctx, xp, y0, y1, z0, z1, shade(glass, 0.62), INK, 3.4);
+  wallL(ctx, xp, y0 + 0.02, y1 - 0.02, z0 + 0.6, z1 - 0.6, g, null);
+  ctx.save();
+  const a = P(xp, y0, z1), b = P(xp, y1, z0);
+  ctx.beginPath(); ctx.rect(Math.min(a.x, b.x), Math.min(a.y, b.y), Math.abs(b.x - a.x), Math.abs(b.y - a.y)); ctx.clip();
+  line(ctx, (a.x + b.x) / 2 + 5, a.y, (a.x + b.x) / 2 - 3, a.y + 9, 'rgba(255,255,255,.45)', 2.2);
+  ctx.restore();
+  wallL(ctx, xp, (y0 + y1) / 2 - 0.022, (y0 + y1) / 2 + 0.022, z0, z1, '#ffffff');
 }
 
 /** Half-dome (drawn over the top of cx,cy with radius r). */

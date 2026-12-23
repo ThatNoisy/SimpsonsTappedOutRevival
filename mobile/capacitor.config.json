@@ -1,0 +1,13 @@
+{
+  "appId": "com.thatnoisy.springfieldrevival",
+  "appName": "Springfield Revival",
+  "webDir": "www",
+  "backgroundColor": "#6ec1ff",
+  "android": {
+    "backgroundColor": "#6ec1ff"
+  },
+  "ios": {
+    "backgroundColor": "#6ec1ff",
+    "contentInset": "always"
+  }
+}

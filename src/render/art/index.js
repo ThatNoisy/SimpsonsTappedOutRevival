@@ -16,6 +16,14 @@ const BUILDING_ARTISTS = {
 export function drawBuildingArt(ctx, x, y, w, d, a, time = 0) {
   const fn = BUILDING_ARTISTS[a.kind] || A.artHouse;
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  // soft cast shadow on the grass, to the south-east of the footprint
+  ctx.save();
+  const sx = (x + w / 2 - (y + d / 2)) * 32 + 8, sy = (x + w / 2 + y + d / 2) * 16 + 9;
+  const rx = (w + d) * 16 + 10, ry = (w + d) * 7.5 + 6;
+  const sh = ctx.createRadialGradient(sx, sy, 2, sx, sy, rx);
+  sh.addColorStop(0, 'rgba(18,48,12,.34)'); sh.addColorStop(0.65, 'rgba(18,48,12,.2)'); sh.addColorStop(1, 'rgba(18,48,12,0)');
+  ctx.beginPath(); ctx.ellipse(sx, sy, rx, ry, 0, 0, Math.PI * 2); ctx.fillStyle = sh; ctx.fill();
+  ctx.restore();
   fn(ctx, x, y, w, d, a, time);
 }
 

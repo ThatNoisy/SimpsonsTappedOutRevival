@@ -3,3 +3,7 @@ desktop/node_modules/
 desktop/build/
 desktop/build.log
 dist/
+mobile/node_modules/
+mobile/www/
+mobile/android/
+mobile/ios/

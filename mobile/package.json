@@ -1,0 +1,22 @@
+{
+  "name": "springfield-revival-mobile",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Capacitor wrapper that packs the web game as an Android APK or an iOS app.",
+  "scripts": {
+    "prepare:www": "node prepare-www.js",
+    "add:android": "npm run prepare:www && npx cap add android",
+    "add:ios": "npm run prepare:www && npx cap add ios",
+    "sync": "npm run prepare:www && npx cap sync",
+    "open:android": "npx cap open android",
+    "open:ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
+}
