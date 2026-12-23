@@ -1,11 +1,11 @@
 // HUD, panels (shop, inventory, quests, character, building, menu), dialogs and toasts.
 import { BUILDINGS, BUILDING_LIST, CATEGORIES } from '../data/buildings.js';
-import { CHARACTERS, findTask } from '../data/characters.js';
+import { CHARACTERS, CHARACTER_LIST, findTask } from '../data/characters.js';
 import { QUEST_MAP, QUESTS } from '../data/quests.js';
 import { xpToNext, LEVEL_QUOTES } from '../data/levels.js';
 import { activeQuestList, questStepsView } from '../core/quests.js';
 import { conformPoints, conformStars, boosted, fmtNum, fmtTime, rushCost } from '../core/economy.js';
-import { claimDaily } from '../core/progress.js';
+import { claimDaily, dailyProgress } from '../core/progress.js';
 import { renderDefThumb, renderCharThumb } from '../render/art/index.js';
 import { MENU_TABS, menuTabsHtml, menuBody } from './menus.js';
 
@@ -59,11 +59,14 @@ export class UI {
 
   _cacheEls() {
     const $ = (id) => document.getElementById(id);
+    const all = (sel) => [...document.querySelectorAll(sel)];
     this.el = {
-      levelNum: $('level-num'), xpFill: $('xp-fill'), xpText: $('xp-text'), cashVal: $('cash-val'), donutVal: $('donut-val'),
-      cashPill: $('cash-pill'), donutPill: $('donut-pill'), questBadge: $('quest-badge'), conform: $('conform'),
+      levelNums: all('.level-num'), xpFills: all('.xp-fill'), xpTexts: all('.xp-text'), cashVals: all('.cash-val'), donutVals: all('.donut-val'),
+      cashPill: $('cash-pill'), donutPill: $('donut-pill'), questBadge: $('quest-badge'), dailyBadge: $('daily-badge'), conform: $('conform'),
       conformStars: $('conform-stars'), conformBonus: $('conform-bonus'), btnBuild: $('btn-build'), btnQuests: $('btn-quests'),
-      btnInventory: $('btn-inventory'), btnMove: $('btn-move'), btnMenu: $('btn-menu'), panel: $('panel'),
+      btnInventory: $('btn-inventory'), btnMove: $('btn-move'), btnMenu: $('btn-menu'), btnGift: $('btn-gift'),
+      btnChars: $('btn-chars'), btnCharsBig: $('btn-chars-big'), btnAwards: $('btn-awards'), btnDecor: $('btn-decor'),
+      btnBook: $('btn-book'), btnMores: all('.more-btn'), avatar: $('avatar-canvas'), panel: $('panel'),
       dialogWrap: $('dialog-wrap'), dialog: $('dialog'), toasts: $('toasts'), placeBar: $('place-bar'), placeText: $('place-text'),
       hintBar: $('hint-bar'), saveFlash: $('save-flash'), btnRotate: $('btn-rotate'), btnPlaceCancel: $('btn-place-cancel'),
       btnZoomIn: $('btn-zoom-in'), btnZoomOut: $('btn-zoom-out'),
@@ -82,6 +85,16 @@ export class UI {
     el.btnRotate.addEventListener('click', () => this.controls.rotatePlacement());
     el.btnPlaceCancel.addEventListener('click', () => this.controls.cancelPlacement());
 
+    const bind = (b, fn) => b && b.addEventListener('click', () => { this.sfx.unlock(); fn(); });
+    bind(el.btnGift, () => this._toggleMenuTab('daily'));
+    bind(el.btnAwards, () => this._toggleMenuTab('awards'));
+    bind(el.btnBook, () => this.toggleQuests());
+    bind(el.btnChars, () => this.toggleCharacters());
+    bind(el.btnCharsBig, () => this.toggleCharacters());
+    bind(el.btnDecor, () => { if (this.panelKind === 'shop' && this.shopCat === 'decor') this.closePanel(); else this.showShop('decor'); });
+    for (const b of el.btnMores) bind(b, () => this.showGetMore());
+    this._drawAvatar();
+
     el.panel.addEventListener('click', (e) => this._onPanelClick(e));
     el.panel.addEventListener('input', (e) => this._onPanelInput(e));
     el.panel.addEventListener('change', (e) => this._onPanelChange(e));
@@ -92,15 +105,62 @@ export class UI {
     });
   }
 
+  // Original cartoon portrait for the profile badge (drawn in code, no image files).
+  _drawAvatar() {
+    const cv = this.el.avatar;
+    if (!cv) return;
+    const c = cv.getContext('2d');
+    c.clearRect(0, 0, cv.width, cv.height);
+    c.lineJoin = 'round'; c.lineCap = 'round';
+    const ink = '#20232a';
+    const fs = (fill, lw) => { c.fillStyle = fill; c.fill(); if (lw) { c.strokeStyle = ink; c.lineWidth = lw; c.stroke(); } };
+    // shoulders and collar
+    c.beginPath(); c.ellipse(50, 116, 52, 40, 0, 0, Math.PI * 2); fs('#f7f7f7', 5);
+    c.beginPath(); c.moveTo(34, 82); c.lineTo(52, 102); c.lineTo(68, 82); fs('#ffffff', 4);
+    // head
+    const hg = c.createRadialGradient(40, 36, 6, 48, 50, 48);
+    hg.addColorStop(0, '#ffe95c'); hg.addColorStop(.65, '#ffd90f'); hg.addColorStop(1, '#e9b900');
+    c.beginPath(); c.arc(46, 50, 38, 0, Math.PI * 2); fs(hg, 5);
+    // ear
+    c.beginPath(); c.ellipse(10, 58, 8.4, 10, 0, 0, Math.PI * 2); fs('#ffd90f', 4.5);
+    // muzzle
+    c.beginPath(); c.ellipse(76, 68, 20, 17, 0.1, 0, Math.PI * 2); fs('#ffe04a', 4.5);
+    c.beginPath(); c.ellipse(72, 66, 15, 13, 0.1, 0, Math.PI * 2); c.fillStyle = '#ffd90f'; c.fill();
+    // hair lines on top and by the ear
+    c.strokeStyle = ink; c.lineWidth = 4.2;
+    c.beginPath(); c.moveTo(32, 17); c.quadraticCurveTo(41, 4, 52, 12); c.stroke();
+    c.beginPath(); c.moveTo(50, 11); c.quadraticCurveTo(61, 4, 69, 16); c.stroke();
+    c.beginPath(); c.moveTo(7, 42); c.lineTo(15, 35); c.lineTo(18, 43); c.lineTo(26, 36); c.lineTo(29, 44); c.stroke();
+    // eyes
+    for (const [ex, ey, px] of [[42, 42, 46.5], [66, 44, 70.5]]) {
+      c.beginPath(); c.ellipse(ex, ey, 13, 17, 0, 0, Math.PI * 2); fs('#ffffff', 4.5);
+      c.beginPath(); c.arc(px, ey + 2, 4.6, 0, Math.PI * 2); c.fillStyle = ink; c.fill();
+    }
+    // nose bump and mouth
+    c.beginPath(); c.ellipse(78, 54, 8, 9.5, 0, 0, Math.PI * 2); fs('#ffe04a', 4.2);
+    c.beginPath(); c.moveTo(62, 76); c.quadraticCurveTo(73, 85, 85, 74); c.strokeStyle = ink; c.lineWidth = 4.4; c.stroke();
+  }
+
+  _toggleMenuTab(tab) {
+    if (this.panelKind === 'menu' && this.menuTab === tab) this.closePanel();
+    else this.showMenu(tab);
+  }
+
+  showGetMore() {
+    this.queueDialog([{ who: 'homer', text: 'Psst! Donuts are free in this fan revival. You earn them when you level up, finish tasks, collect awards and claim daily challenges. There is nothing to buy.' }], { title: 'Get More Donuts' });
+  }
+
   // ================= HUD =================
   refreshHUD() {
     const g = this.game, st = g.state, el = this.el;
-    el.levelNum.textContent = st.level;
     const need = xpToNext(st.level);
-    el.xpFill.style.width = Math.min(100, (st.xp / need) * 100) + '%';
-    el.xpText.textContent = `${fmtNum(st.xp)} / ${fmtNum(need)} XP`;
-    el.cashVal.textContent = fmtNum(st.cash);
-    el.donutVal.textContent = fmtNum(st.donuts);
+    const xpPct = Math.min(100, (st.xp / need) * 100) + '%';
+    const xpLabel = `${fmtNum(st.xp)}/${fmtNum(need)}`;
+    for (const n of el.levelNums) n.textContent = st.level;
+    for (const f of el.xpFills) f.style.width = xpPct;
+    for (const t of el.xpTexts) t.textContent = xpLabel;
+    for (const c of el.cashVals) c.textContent = fmtNum(st.cash);
+    for (const d of el.donutVals) d.textContent = fmtNum(st.donuts);
     if (st.cash !== this._prev.cash) { el.cashPill.classList.remove('pop'); void el.cashPill.offsetWidth; el.cashPill.classList.add('pop'); this._prev.cash = st.cash; }
     if (st.donuts !== this._prev.donuts) { el.donutPill.classList.remove('pop'); void el.donutPill.offsetWidth; el.donutPill.classList.add('pop'); this._prev.donuts = st.donuts; }
     const stars = conformStars(st), pts = conformPoints(st);
@@ -110,10 +170,20 @@ export class UI {
     const qn = Object.keys(st.quests.active).length;
     el.questBadge.textContent = String(qn);
     el.questBadge.classList.toggle('zero', qn === 0);
+    const claimable = ((st.daily && st.daily.items) || []).filter((it) => !it.claimed && dailyProgress(g, it) >= it.n).length;
+    el.dailyBadge.textContent = String(claimable);
+    el.dailyBadge.classList.toggle('zero', claimable === 0);
     el.btnMove.classList.toggle('active', !!this.renderer.editMode);
     el.btnBuild.classList.toggle('active', this.panelKind === 'shop');
     el.btnInventory.classList.toggle('active', this.panelKind === 'inventory');
     el.btnQuests.classList.toggle('active', this.panelKind === 'quests');
+    el.btnBook.classList.toggle('active', this.panelKind === 'quests');
+    el.btnChars.classList.toggle('active', this.panelKind === 'characters');
+    el.btnCharsBig.classList.toggle('active', this.panelKind === 'characters');
+    el.btnGift.classList.toggle('active', this.panelKind === 'menu' && this.menuTab === 'daily');
+    el.btnAwards.classList.toggle('active', this.panelKind === 'menu' && this.menuTab === 'awards');
+    el.btnDecor.classList.toggle('active', this.panelKind === 'shop' && this.shopCat === 'decor');
+    el.btnMenu.classList.toggle('active', this.panelKind === 'menu' && this.menuTab !== 'daily' && this.menuTab !== 'awards');
   }
 
   toast(msg, type = '') {
@@ -252,6 +322,37 @@ export class UI {
   toggleQuests() { if (this.panelKind === 'quests') this.closePanel(); else this.showQuests(); }
   toggleInventory() { if (this.panelKind === 'inventory') this.closePanel(); else this.showInventory(); }
   toggleMenu() { if (this.panelKind === 'menu') this.closePanel(); else this.showMenu(); }
+  toggleCharacters() { if (this.panelKind === 'characters') this.closePanel(); else this.showCharacters(); }
+
+  // ================= character list =================
+  showCharacters() {
+    this.renderer.selectedUid = 0; this.renderer.selectedChar = 0;
+    const g = this.game, st = g.state, now = Date.now();
+    const ids = CHARACTER_LIST.map((c) => c.id).filter((id) => CHARACTERS[id]);
+    const card = (id) => {
+      const def = CHARACTERS[id], ch = st.chars[id];
+      if (!ch || !ch.unlocked) {
+        const u = def.unlock || {};
+        const hint = u.type === 'level' ? `Unlocks at level ${u.level}` : u.type === 'quest' ? 'Unlocks from a task chain' : u.type === 'building' ? 'Unlocks from a building' : 'Locked';
+        return `<div class="char-card locked"><canvas data-char="${id}" width="128" height="84"></canvas><span class="cn">${esc(def.name)}</span><span class="cs">${esc(hint)}</span></div>`;
+      }
+      let status = 'Idle — tap for jobs';
+      if (ch.state === 'walking') status = 'Walking to a job';
+      else if (ch.state === 'working') { const t = findTask(id, ch.taskId); status = `${t ? t.name : 'Working'} · ${fmtTime(Math.max(0, ch.endsAt - now) / 1000)}`; }
+      else if (ch.state === 'done') status = 'Ready to collect!';
+      return `<button class="char-card" data-action="char-open" data-char="${id}"><canvas data-char="${id}" width="128" height="84"></canvas><span class="cn">${esc(def.name)}</span><span class="cs">${esc(status)}</span></button>`;
+    };
+    const unlocked = ids.filter((id) => st.chars[id] && st.chars[id].unlocked);
+    const locked = ids.filter((id) => !(st.chars[id] && st.chars[id].unlocked));
+    const body = `<div class="section-label">In town (${unlocked.length})</div>`
+      + (unlocked.length ? `<div class="chars-grid">${unlocked.map(card).join('')}</div>` : '<div class="empty">No characters yet. Place the Simpson House to find Homer.</div>')
+      + (locked.length ? `<div class="section-label">Not unlocked yet (${locked.length})</div><div class="chars-grid">${locked.map(card).join('')}</div>` : '');
+    this._openPanel('characters', this._shell('<svg class="ic" viewBox="0 0 40 40"><use href="#i-bart"/></svg> Characters', body));
+    this.el.panel.querySelectorAll('canvas[data-char]').forEach((cv) => {
+      const def = CHARACTERS[cv.dataset.char], ch = st.chars[cv.dataset.char];
+      if (def) renderCharThumb(cv, def, 0, ch && ch.state === 'working' ? 'working' : 'idle');
+    });
+  }
 
   // ================= shop =================
   showShop(cat) {
@@ -595,6 +696,7 @@ export class UI {
     const g = this.game;
     switch (act) {
       case 'close': this.closePanel(); break;
+      case 'char-open': { const id = el.dataset.char; if (CHARACTERS[id]) this.showCharacter(id); break; }
       case 'shop-cat': this.shopCat = el.dataset.cat; this.showShop(this.shopCat); break;
       case 'card': {
         const def = BUILDINGS[el.dataset.id];

@@ -8,7 +8,9 @@ import { drawObject, drawBuildingArt, drawCharacterWorld } from './art/index.js'
 import { drawDecorArt } from './art/decor.js';
 import { fmtTime, fmtNum } from '../core/economy.js';
 
-const MIN_ZOOM = 0.45, MAX_ZOOM = 2.0;
+const MIN_ZOOM = 0.62, MAX_ZOOM = 2.0;
+// Extra scenery around the buildable grid (world pixels): north, south and side margins.
+const PAD = { n: 800, s: 580, x: 640 };
 const FONT = "'Trebuchet MS', 'Segoe UI', Arial, sans-serif";
 
 export class Renderer {
@@ -47,7 +49,7 @@ export class Renderer {
 
   worldBounds() {
     const { w, h } = this.game.state.grid;
-    return { minX: -h * 32 - 24, maxX: w * 32 + 24, minY: -56, maxY: (w + h) * 16 + 34 };
+    return { minX: -h * 32 - PAD.x, maxX: w * 32 + PAD.x, minY: -PAD.n, maxY: (w + h) * 16 + PAD.s };
   }
 
   clampCamera() {
@@ -100,86 +102,143 @@ export class Renderer {
   }
 
   // ---------- terrain layer ----------
+  // The whole map is one continuous landscape: far mountains, big green hills (one with the
+  // SPRINGFIELD sign), a dense forest ring, the bright town lawn, then roads and pavement.
   buildTerrain() {
     const { w, h } = this.game.state.grid;
     const game = this.game;
-    const pad = 130;
-    const minWx = -h * 32 - pad, maxWx = w * 32 + pad, minWy = -pad, maxWy = (w + h) * 16 + pad;
+    const minWx = -h * 32 - PAD.x, maxWx = w * 32 + PAD.x, minWy = -PAD.n, maxWy = (w + h) * 16 + PAD.s;
     const t = this.terrain;
     t.width = Math.ceil(maxWx - minWx); t.height = Math.ceil(maxWy - minWy);
     this.terrainOffset = { x: minWx, y: minWy };
     const c = t.getContext('2d');
     c.setTransform(1, 0, 0, 1, -minWx, -minWy);
     c.lineJoin = 'round'; c.lineCap = 'round';
-    // outer wilderness: soft green meadow that fades darker to the far edges
+
+    // 1. meadow base: cooler and darker far away, brighter around the town
     const bg = c.createLinearGradient(0, minWy, 0, maxWy);
-    bg.addColorStop(0, '#4c9a3c'); bg.addColorStop(0.45, '#438d35'); bg.addColorStop(1, '#357a2c');
+    bg.addColorStop(0, '#28663a'); bg.addColorStop(0.2, '#347a3b'); bg.addColorStop(0.48, '#4a9639'); bg.addColorStop(1, '#367a2d');
     c.fillStyle = bg; c.fillRect(minWx, minWy, t.width, t.height);
-    // big soft light and dark patches of meadow
+
+    // 2. soft light and dark meadow patches
     const rand = rng(1337 + w * 31 + h);
-    for (let i = 0; i < 120; i++) {
-      const tx = -4 + rand() * (w + 8), ty = -4 + rand() * (h + 8);
+    for (let i = 0; i < 200; i++) {
+      const tx = -18 + rand() * (w + 36), ty = -14 + rand() * (h + 28);
       const p = P(tx, ty);
-      c.beginPath(); c.ellipse(p.x, p.y, 24 + rand() * 70, 12 + rand() * 34, 0, 0, Math.PI * 2);
-      c.fillStyle = rand() > 0.5 ? 'rgba(255,255,220,.055)' : 'rgba(0,40,0,.07)'; c.fill();
+      c.beginPath(); c.ellipse(p.x, p.y, 30 + rand() * 90, 14 + rand() * 40, 0, 0, Math.PI * 2);
+      c.fillStyle = rand() > 0.5 ? 'rgba(255,255,210,.05)' : 'rgba(0,40,0,.075)'; c.fill();
     }
-    // outer forest (outside the playable grid), drawn back to front
-    const trees = ['tree_round', 'tree_pine', 'bush', 'tree_round', 'tree_pine', 'bush'];
+
+    // 3. distant mountain range on the far north edge
+    this._paintMountains(c, minWx, maxWx, minWy);
+
+    // 4. big green hills around the town (the first one carries the sign)
+    const hills = [
+      { x: (w * 0.3 + 3.2) * 32, y: (w * 0.3 - 2.2) * 16, rx: 262, ry: 78, sign: true, pal: ['#8ad058', '#66b347', '#3f8a36', '#2c6a2a'] },
+      { x: (-3.8 - w * 0.3) * 32, y: (-3.8 + w * 0.3) * 16, rx: 235, ry: 66, pal: ['#82cb53', '#5ea843', '#3a8233', '#2a6628'] },
+      { x: (w + 4.4) * 32 - 30, y: (w + 6.4) * 16 + 10, rx: 190, ry: 64, pal: ['#7cc650', '#5aa242', '#387d32', '#296327'] },
+      { x: -(w + 6) * 32 + 30, y: (w + 0.5) * 16, rx: 200, ry: 70, pal: ['#7cc650', '#5aa242', '#387d32', '#296327'] },
+      { x: (w + 9) * 32 - 120, y: (w + 3) * 16, rx: 230, ry: 70, pal: ['#75c04c', '#549c40', '#34782f', '#266026'] },
+      { x: (w + 2.8) * 32 - 20, y: (w + 8.8) * 16, rx: 250, ry: 64, pal: ['#75c04c', '#549c40', '#34782f', '#266026'] },
+    ];
+    this._hills = hills;
+    for (const hill of hills) {
+      const g = c.createRadialGradient(hill.x - hill.rx * 0.24, hill.y - hill.ry * 0.7, 8, hill.x, hill.y, hill.rx * 1.02);
+      g.addColorStop(0, hill.pal[0]); g.addColorStop(0.5, hill.pal[1]); g.addColorStop(0.86, hill.pal[2]); g.addColorStop(1, hill.pal[3]);
+      c.beginPath(); c.ellipse(hill.x, hill.y, hill.rx, hill.ry, 0, 0, Math.PI * 2);
+      c.fillStyle = g; c.fill();
+      c.strokeStyle = hill.pal[3]; c.lineWidth = 4; c.stroke();
+      c.beginPath(); c.ellipse(hill.x - hill.rx * 0.06, hill.y - hill.ry * 0.1, hill.rx * 0.82, hill.ry * 0.68, 0, Math.PI * 1.04, Math.PI * 1.94);
+      c.strokeStyle = 'rgba(255,255,210,.3)'; c.lineWidth = 5; c.stroke();
+      c.beginPath(); c.ellipse(hill.x, hill.y + hill.ry * 0.3, hill.rx * 0.9, hill.ry * 0.55, 0, 0.15, Math.PI - 0.15);
+      c.strokeStyle = 'rgba(10,50,10,.2)'; c.lineWidth = 7; c.stroke();
+    }
+    const signHill = hills[0];
+    this._paintSign(c, signHill);
+
+    // 5. forest ring: dense trees right outside the town, thinning toward the far edges
+    const pals = [
+      { w: 3.0, pal: { kind: 'tree_round', colors: ['#59ad43', '#74c65a', '#469036'] } },
+      { w: 2.4, pal: { kind: 'tree_pine', colors: ['#2f7d4a', '#3f9a5c', '#25633a'] } },
+      { w: 1.6, pal: { kind: 'tree_round', colors: ['#68b84a', '#86d066', '#4c9a3a'] } },
+      { w: 1.4, pal: { kind: 'tree_pine', colors: ['#337f54', '#45a066', '#245e3b'] } },
+      { w: 1.3, pal: { kind: 'bush' } },
+      { w: 1.2, pal: { kind: 'tree_round', colors: ['#4c9c3d', '#62b250', '#3a7f2e'] } },
+    ];
+    const wsum = pals.reduce((a, p) => a + p.w, 0);
+    const hillAt = (x, y) => {
+      for (const hl of hills) { const dx = (x - hl.x) / (hl.rx * 1.02), dy = (y - hl.y) / (hl.ry * 1.02); if (dx * dx + dy * dy < 1) return hl; }
+      return null;
+    };
     const outer = [];
-    for (let ty = -3; ty < h + 3; ty++) {
-      for (let tx = -3; tx < w + 3; tx++) {
+    const txA = Math.floor(-h / 2 - 36), txB = Math.ceil(w + h / 2 + 34), tyA = Math.floor(-w / 2 - 36), tyB = Math.ceil(h + w / 2 + 34);
+    for (let ty = tyA; ty <= tyB; ty++) {
+      for (let tx = txA; tx <= txB; tx++) {
         if (tx >= 0 && ty >= 0 && tx < w && ty < h) continue;
-        const r = hash2(tx * 7 + 11, ty * 13 + 5);
-        const edge = Math.max(0, Math.abs(tx + 0.5 - w / 2) - w / 2, Math.abs(ty + 0.5 - h / 2) - h / 2);
-        if (edge > 2.9) continue;
-        // denser close to the town, thinner at the far rim
-        const dens = 0.5 - edge * 0.11;
-        if (r < dens) {
-          const kind = trees[Math.floor(r * 1000) % trees.length];
-          const jx = tx + 0.5 + (hash2(tx + 3, ty + 9) - 0.5) * 0.7;
-          const jy = ty + 0.5 + (hash2(tx + 17, ty + 5) - 0.5) * 0.7;
-          outer.push({ kind, r, jx, jy, depth: jx + jy });
+        const p = P(tx + 0.5, ty + 0.5);
+        if (p.x < minWx - 70 || p.x > maxWx + 70 || p.y < minWy + 150 || p.y > maxWy + 60) continue;
+        const ex = tx < 0 ? -tx : tx >= w ? tx - w + 1 : 0;
+        const ey = ty < 0 ? -ty : ty >= h ? ty - h + 1 : 0;
+        const edge = Math.max(ex, ey);
+        let dens = edge <= 1 ? 0.88 : edge === 2 ? 0.76 : edge === 3 ? 0.64 : edge === 4 ? 0.52 : edge <= 6 ? 0.4 : edge <= 9 ? 0.28 : 0.17;
+        const cluster = hash2(Math.floor(tx / 3) + 17, Math.floor(ty / 3) + 29);
+        if (cluster < 0.26) dens *= 0.42;
+        const hl = hillAt(p.x, p.y);
+        if (hl) {
+          // keep the sign hill clean so the letters read clearly; other hills get a few trees
+          if (hl.sign) {
+            const dx = (p.x - hl.x) / (hl.rx * 1.02), dy = (p.y - hl.y) / (hl.ry * 1.04);
+            if (dx * dx + dy * dy < 1) continue;
+            dens = 0.55;
+          } else dens = 0.28;
         }
+        const r = hash2(tx * 7 + 11, ty * 13 + 5);
+        if (r > dens) continue;
+        const r2 = hash2(tx * 3 + 5, ty * 11 + 7);
+        let pick = r2 * wsum, pal = pals[0].pal;
+        for (const q of pals) { pick -= q.w; if (pick <= 0) { pal = q.pal; break; } }
+        const jx = p.x + (hash2(tx + 3, ty + 9) - 0.5) * 24;
+        const jy = p.y + (hash2(tx + 17, ty + 5) - 0.5) * 12;
+        const s = pal.kind === 'bush' ? 0.85 + r2 * 0.6 : pal.kind === 'tree_pine' ? 0.8 + r2 * 0.55 : 0.9 + r2 * 0.8;
+        outer.push({ pal, jx, jy, s, depth: jx + jy });
       }
     }
     outer.sort((a, b) => a.depth - b.depth);
     for (const o of outer) {
-      const pal = o.kind === 'tree_pine' ? { kind: 'tree_pine', colors: ['#2f7d4a', '#3f9a5c', '#25633a'] }
-        : o.kind === 'bush' ? { kind: 'bush' }
-        : { kind: 'tree_round', size: 1.05 + o.r * 1.3, colors: ['#54a33f', '#6cbd52', '#438733'] };
-      drawDecorArt(c, o.jx - 0.5, o.jy - 0.5, pal, 0, 0);
+      c.save(); c.translate(o.jx, o.jy); c.scale(o.s, o.s);
+      drawDecorArt(c, -0.5, -0.5, o.pal, 0, 0);
+      c.restore();
     }
-    // playable grass: bright lawn with soft mowing stripes and small details
+
+    // 6. playable lawn: bright grass with soft mowing stripes and small details
     for (let ty = 0; ty < h; ty++) {
       for (let tx = 0; tx < w; tx++) {
         const r = hash2(tx + 101, ty + 37);
-        const stripe = ((tx + ty) & 3) < 2 ? 1.03 : 0.968;
-        const tone = shade(['#80cb4d', '#7ec94b', '#82cd50', '#7dc84a'][Math.floor(r * 4) % 4], stripe);
+        const stripe = ((tx + ty) & 3) < 2 ? 1.02 : 0.98;
+        const tone = shade(['#7fc94c', '#7dc74a', '#81cb4f', '#7ec84b'][Math.floor(r *4) % 4], stripe);
         const p0 = P(tx, ty), p1 = P(tx + 1, ty), p2 = P(tx + 1, ty + 1), p3 = P(tx, ty + 1);
         c.beginPath(); c.moveTo(p0.x, p0.y); c.lineTo(p1.x, p1.y); c.lineTo(p2.x, p2.y); c.lineTo(p3.x, p3.y); c.closePath();
         c.fillStyle = tone; c.fill();
-        // soft tile edge so the lawn reads as a patchwork, not a wire grid
-        c.strokeStyle = 'rgba(40,110,30,.13)'; c.lineWidth = 1; c.stroke();
-        if (r > 0.84) {
+        if (r > 0.86) {
           // grass tufts
-          const q = P(tx + 0.3 + (r - 0.84) * 5, ty + 0.3 + ((r * 7) % 1) * 0.35, 0);
-          c.strokeStyle = 'rgba(42,112,32,.5)'; c.lineWidth = 1.5;
+          const q = P(tx + 0.3 + (r - 0.86) * 6, ty + 0.3 + ((r * 7) % 1) * 0.35, 0);
+          c.strokeStyle = 'rgba(42,112,32,.5)'; c.lineWidth = 1.6;
           c.beginPath(); c.moveTo(q.x - 3, q.y); c.lineTo(q.x - 4.4, q.y - 4); c.moveTo(q.x, q.y + 1); c.lineTo(q.x, q.y - 5); c.moveTo(q.x + 3, q.y); c.lineTo(q.x + 4.4, q.y - 4); c.stroke();
-        } else if (r < 0.07) {
+        } else if (r < 0.055) {
           // tiny clover flowers
           const q = P(tx + 0.3 + r * 6, ty + 0.35 + ((r * 11) % 1) * 0.3, 1.5);
           c.beginPath(); c.arc(q.x, q.y, 1.9, 0, Math.PI * 2);
-          c.fillStyle = r < 0.035 ? '#fff6b0' : '#ffffff'; c.fill();
+          c.fillStyle = r < 0.027 ? '#fff6b0' : '#ffffff'; c.fill();
           c.fillStyle = '#ffb300'; c.beginPath(); c.arc(q.x, q.y, 0.8, 0, Math.PI * 2); c.fill();
         }
       }
     }
-    // soft inner shade on the north edges of the lawn
-    // grid border: thick cartoon outline + lighter rim
+    // lawn edge: soft dark outline so the town sits in the grass like a diorama
     c.beginPath(); c.moveTo(P(0, 0).x, P(0, 0).y); c.lineTo(P(w, 0).x, P(w, 0).y); c.lineTo(P(w, h).x, P(w, h).y); c.lineTo(P(0, h).x, P(0, h).y); c.closePath();
-    c.strokeStyle = 'rgba(34,86,26,.9)'; c.lineWidth = 5; c.stroke();
-    c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 1.6; c.stroke();
-    // roads / pavement (with auto-connecting lane lines)
+    c.strokeStyle = 'rgba(30,80,24,.55)'; c.lineWidth = 5; c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,.14)'; c.lineWidth = 1.6; c.stroke();
+
+    // 7. roads / pavement (auto-connecting lane lines and sidewalks)
     this._roadCells = new Map();
     for (const o of game.state.objects) {
       if (o.kind !== 'road') continue;
@@ -196,6 +255,70 @@ export class Renderer {
     }
     c.setTransform(1, 0, 0, 1, 0, 0);
     this.terrainVersion = game.layoutVersion;
+  }
+
+  _paintMountains(c, minX, maxX, topY) {
+    for (let layer = 0; layer < 2; layer++) {
+      const rand = rng(4242 + layer * 97);
+      const baseY = topY + 300 - layer * 60;
+      const amp = layer === 0 ? 170 : 120;
+      const top = layer === 0 ? '#8ea6cc' : '#6f8cb8';
+      const bot = layer === 0 ? '#b9c9e2' : '#93a9cc';
+      let x = minX - 60;
+      while (x < maxX + 120) {
+        const wP = 170 + rand() * 150, hP = amp * (0.55 + rand() * 0.5);
+        const peakX = x + wP * (0.4 + rand() * 0.2), peakY = baseY - hP;
+        const g = c.createLinearGradient(0, peakY, 0, baseY);
+        g.addColorStop(0, top); g.addColorStop(1, bot);
+        c.beginPath(); c.moveTo(x, baseY);
+        c.quadraticCurveTo(peakX - wP * 0.24, peakY + hP * 0.3, peakX, peakY);
+        c.quadraticCurveTo(peakX + wP * 0.22, peakY + hP * 0.34, x + wP, baseY);
+        c.closePath(); c.fillStyle = g; c.fill();
+        // shaded right face
+        c.beginPath(); c.moveTo(peakX, peakY);
+        c.quadraticCurveTo(peakX + wP * 0.22, peakY + hP * 0.34, x + wP, baseY);
+        c.lineTo(peakX + wP * 0.06, baseY); c.closePath();
+        c.fillStyle = 'rgba(40,60,110,.2)'; c.fill();
+        // snow cap
+        const capY = peakY + hP * 0.24;
+        c.beginPath(); c.moveTo(peakX, peakY);
+        c.lineTo(peakX - wP * 0.13, capY); c.lineTo(peakX - wP * 0.05, capY + 10); c.lineTo(peakX + wP * 0.01, capY - 4);
+        c.lineTo(peakX + wP * 0.07, capY + 9); c.lineTo(peakX + wP * 0.13, capY); c.closePath();
+        c.fillStyle = 'rgba(245,250,255,.9)'; c.fill();
+        x += wP * 0.6;
+      }
+    }
+    // dark tree line at the foot of the mountains to blend them into the meadow
+    const rg = c.createLinearGradient(0, topY + 270, 0, topY + 350);
+    rg.addColorStop(0, 'rgba(34,86,50,0)'); rg.addColorStop(1, 'rgba(30,80,44,.85)');
+    c.fillStyle = rg; c.fillRect(minX, topY + 270, maxX - minX, 80);
+  }
+
+  _paintSign(c, hill) {
+    const text = 'SPRINGFIELD';
+    const n = text.length;
+    c.save();
+    c.font = "900 38px 'Arial Black', 'Trebuchet MS', Arial, sans-serif";
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    const widths = [...text].map((ch) => c.measureText(ch).width + 1.5);
+    const total = widths.reduce((a, b) => a + b, 0);
+    const cx = hill.x - 4, cy = hill.y - 8;
+    for (let pass = 0; pass < 2; pass++) {
+      let px = -total / 2;
+      for (let i = 0; i < n; i++) {
+        const t = (px + widths[i] / 2 + total / 2) / total;
+        const ang = (t - 0.5) * 0.2;
+        const yy = cy - Math.sin(t * Math.PI) * 14;
+        const xx = cx + px + widths[i] / 2;
+        c.save(); c.translate(xx, yy); c.rotate(ang);
+        if (pass === 0) {
+          c.lineJoin = 'round'; c.lineWidth = 10; c.strokeStyle = '#1d3a27'; c.strokeText(text[i], 0, 0);
+        } else { c.fillStyle = '#ffffff'; c.fillText(text[i], 0, 0); }
+        c.restore();
+        px += widths[i];
+      }
+    }
+    c.restore();
   }
 
   // ---------- quest targets (for "!" bubbles) ----------
@@ -241,17 +364,10 @@ export class Renderer {
     ctx.fillRect(0, 0, W, H);
     this.drawClouds(ctx, time, W, H);
 
-    // terrain layer: a floating island with a soil rim and rounded corners
+    // terrain layer: one continuous landscape that fills the view
     const ox = this.cam.x + this.terrainOffset.x * z, oy = this.cam.y + this.terrainOffset.y * z;
     const tw = this.terrain.width * z, th = this.terrain.height * z;
-    const rad = Math.min(150 * z + 40, tw / 3, th / 3);
     ctx.save();
-    ctx.beginPath(); this.roundRect(ctx, ox - 6 * z, oy - 6 * z, tw + 12 * z, th + 30 * z, rad); ctx.fillStyle = '#5d8f3a'; ctx.fill();
-    ctx.beginPath(); this.roundRect(ctx, ox - 12 * z, oy - 12 * z, tw + 24 * z, th + 22 * z, rad + 8 * z); ctx.fillStyle = '#8a6a3f'; ctx.fill();
-    ctx.beginPath(); this.roundRect(ctx, ox - 6 * z, oy - 6 * z, tw + 12 * z, th + 12 * z, rad); ctx.fillStyle = '#a8834b'; ctx.fill();
-    ctx.restore();
-    ctx.save();
-    ctx.beginPath(); this.roundRect(ctx, ox, oy, tw, th, rad); ctx.clip();
     ctx.imageSmoothingEnabled = z < 1;
     ctx.drawImage(this.terrain, ox, oy, tw, th);
     ctx.restore();

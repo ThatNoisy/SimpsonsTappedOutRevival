@@ -2,22 +2,40 @@
 import { P, INK, shade, poly, line, diamond, boxIso, textR } from './helpers.js';
 
 function roadTile(ctx, x, y, mask) {
-  diamond(ctx, x, y, 1, 1, '#5b6068', '#41454b', 1.5);
-  ctx.fillStyle = '#f0d98a';
-  const w = 0.07, c0 = 0.5 - w / 2, c1 = 0.5 + w / 2;
-  if (mask & 1) diamond(ctx, x + c0, y, w, 0.5, '#f0d98a');
-  if (mask & 4) diamond(ctx, x + c0, y + 0.5, w, 0.5, '#f0d98a');
-  if (mask & 8) diamond(ctx, x, y + c0, 0.5, w, '#f0d98a');
-  if (mask & 2) diamond(ctx, x + 0.5, y + c0, 0.5, w, '#f0d98a');
-  if (!mask) { const c = P(x + 0.5, y + 0.5, 0.6); ctx.beginPath(); ctx.ellipse(c.x, c.y, 7, 3, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(240,217,138,.8)'; ctx.fill(); }
+  // pale sidewalk band on every side that does not touch another road tile
+  const sw = 0.19, walk = '#dadde4', walkD = '#aeb5c0';
+  if (!(mask & 1)) diamond(ctx, x, y, 1, sw, walk, walkD, 1);
+  if (!(mask & 4)) diamond(ctx, x, y + 1 - sw, 1, sw, walk, walkD, 1);
+  if (!(mask & 8)) diamond(ctx, x, y, sw, 1, walk, walkD, 1);
+  if (!(mask & 2)) diamond(ctx, x + 1 - sw, y, sw, 1, walk, walkD, 1);
+  // blue-grey asphalt with a lighter worn centre; only a soft seam so joined tiles read as one road
+  diamond(ctx, x, y, 1, 1, '#868d99', 'rgba(60,66,76,.45)', 1.2);
+  diamond(ctx, x + 0.05, y + 0.05, 0.9, 0.9, '#9198a4');
+  // darker curb line wherever this road touches another road tile
+  if (mask & 1) { const a = P(x, y, 0), b = P(x + 1, y, 0); line(ctx, a.x, a.y, b.x, b.y, 'rgba(70,76,88,.4)', 2.4); }
+  if (mask & 4) { const a = P(x, y + 1, 0), b = P(x + 1, y + 1, 0); line(ctx, a.x, a.y, b.x, b.y, 'rgba(255,255,255,.12)', 2); }
+  if (mask & 8) { const a = P(x, y, 0), b = P(x, y + 1, 0); line(ctx, a.x, a.y, b.x, b.y, 'rgba(70,76,88,.4)', 2.4); }
+  if (mask & 2) { const a = P(x + 1, y, 0), b = P(x + 1, y + 1, 0); line(ctx, a.x, a.y, b.x, b.y, 'rgba(255,255,255,.12)', 2); }
+  // white centre dashes only on a straight road (no crossing ticks at junctions)
+  const w = 0.06, c0 = 0.5 - w / 2;
+  const horiz = (mask & 2) && (mask & 8) && !((mask & 1) && (mask & 4));
+  const vert = (mask & 1) && (mask & 4) && !((mask & 2) && (mask & 8));
+  if (horiz) {
+    diamond(ctx, x + 0.2, y + c0, 0.22, w, '#f7f5e8');
+    diamond(ctx, x + 0.58, y + c0, 0.22, w, '#f7f5e8');
+  } else if (vert) {
+    diamond(ctx, x + c0, y + 0.2, w, 0.22, '#f7f5e8');
+    diamond(ctx, x + c0, y + 0.58, w, 0.22, '#f7f5e8');
+  } else if (!mask) { const c = P(x + 0.5, y + 0.5, 0.6); ctx.beginPath(); ctx.ellipse(c.x, c.y, 7, 3, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(247,245,232,.8)'; ctx.fill(); }
   // curb highlight on the south edges
   const a = P(x + 1, y + 1, 0.6), b = P(x, y + 1, 0.6), d = P(x + 1, y, 0.6);
-  line(ctx, b.x, b.y, a.x, a.y, 'rgba(255,255,255,.16)', 2.4);
-  line(ctx, a.x, a.y, d.x, d.y, 'rgba(0,0,0,.2)', 2.4);
+  line(ctx, b.x, b.y, a.x, a.y, 'rgba(255,255,255,.18)', 2.2);
+  line(ctx, a.x, a.y, d.x, d.y, 'rgba(0,0,0,.2)', 2.2);
 }
 
 function pavementTile(ctx, x, y) {
-  diamond(ctx, x, y, 1, 1, '#dcd6c8', '#a8a293', 1.4);
+  diamond(ctx, x, y, 1, 1, '#d5dae1', '#a4acb8', 1.4);
+  diamond(ctx, x + 0.07, y + 0.07, 0.86, 0.86, '#e1e6ec');
   const a = P(x + 0.5, y, 0.5), b = P(x + 0.5, y + 1, 0.5);
   line(ctx, a.x, a.y, b.x, b.y, 'rgba(0,0,0,.08)', 1.2);
   const c = P(x, y + 0.5, 0.5), d = P(x + 1, y + 0.5, 0.5);
@@ -46,7 +64,6 @@ export function drawDecorArt(ctx, x, y, a, time = 0, mask = 0) {
       line(ctx, c.x + 0.6 * s, c.y - 13 * s, c.x + 0.9 * s, c.y - 2, 'rgba(0,0,0,.22)', 1.2);
       // lumpy canopy in one piece
       const cx0 = c.x + sway * 0.8, cy0 = c.y - 31 * s;
-      ctx.save();
       ctx.beginPath();
       ctx.moveTo(cx0 - 19 * s, cy0 + 5 * s);
       ctx.bezierCurveTo(cx0 - 23 * s, cy0 - 7 * s, cx0 - 15 * s, cy0 - 18 * s, cx0 - 6 * s, cy0 - 16 * s);

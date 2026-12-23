@@ -299,20 +299,29 @@ Official guide: [Displaying a sponsor button in your repository](https://docs.gi
 |---|---|---|
 | Scroll the town | drag on empty ground | arrow keys / WASD |
 | Zoom | pinch, mouse wheel, or the − / + buttons | `+` / `-` |
-| Open Build | **Build** button | `B` |
+| Open Build (shop) | **Build** hammer button (bottom right) | `B` |
 | Place an item | pick a card, tap the grass (drag to paint roads) | `R` rotates, `Esc` cancels |
 | Move a building | **Edit** (move arrows) or the building panel → Move | — |
 | Give a character a job | tap the character, pick a job | — |
 | Collect | tap the character or the building when the icon appears | — |
-| Menu (saves, daily, awards, settings, help) | **☰** | — |
+| Characters | Homer + Bart button (bottom right) or the Bart face on the left rail | — |
+| Tasks (quests) | clipboard button (top right) or the blue book (bottom left) | `T` |
+| Daily challenges | gift button (top right) | — |
+| Inventory, awards, decorations | left rail: building, handshake, tree | `I` opens inventory |
+| Menu (saves, daily, awards, settings, help) | **☰** (top right) | — |
 
 First steps: Build → Simpson House → place it → wait 6 s → tap Homer → *Clean Up the Backyard* →
 tap Homer again to collect. The quest "Square One" then unlocks Lisa.
 
 ## Features
 
-**Look** — bright cartoon style: glossy blue candy buttons and sticker pills, a lush lawn with
-mowing stripes, clover and grass tufts, a dense outer forest, soft cast shadows, thick ink
+**Look** — bright cartoon style with the classic Tapped Out screen layout: dark rounded HUD panels
+(top-left profile with the Homer avatar, level, five Conform-o-meter stars, cash, donuts and the
+pink *Get More* button; top-right gift, tasks and menu buttons; a left rail of icon shortcuts;
+bottom-left blue XP book panel; bottom-right Characters, Edit and Build buttons). One continuous
+landscape fills the screen: distant snow-capped mountains, green hills (one carries the white
+SPRINGFIELD sign), a dense forest ring, a bright lawn with soft mowing stripes, clover and grass
+tufts, grey roads with white centre dashes and pale sidewalks, soft cast shadows, thick ink
 outlines, shaded roofs with shingles, storefront glass with shine, striped awnings and signs, and
 big-headed townsfolk with overbite muzzles, big eyes and their own hair, hats, glasses and clothes.
 
@@ -337,7 +346,8 @@ ratings, income bonus), sale values.
 
 **Modern extras** — 19 achievements, 3 daily challenges per day that reward cash or donuts,
 3 save slots, save-file export/import (JSON), settings (sound, placement grid, autosave),
-inventory search and filters, offline progress.
+inventory search and filters, a Characters panel that lists everyone in town with their current
+job and opens their job list, offline progress.
 
 **Platform** — responsive layout for phones, tablets and desktop; pointer, touch (pinch)
 and keyboard input; IndexedDB saves with a localStorage fallback; autosave every 5 seconds

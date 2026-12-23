@@ -48,7 +48,11 @@ async function boot() {
   uiRef = ui;
 
   if (game.state.cam) renderer.setCamera(game.state.cam);
-  else { const g = game.state.grid; renderer.centerOnTile(g.w / 2, g.h / 2, 0.9); }
+  else {
+    const g = game.state.grid;
+    const wide = (canvas.clientWidth || window.innerWidth) >= 900;
+    renderer.centerOnTile(g.w / 2, g.h / 2, wide ? 1.3 : 0.95);
+  }
 
   // ---------- save actions ----------
   const saveNow = async (slot = null, quiet = false) => {

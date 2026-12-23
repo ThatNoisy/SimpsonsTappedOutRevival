@@ -16,37 +16,43 @@
 <body>
 <!-- Icon sprite: all HUD icons are drawn here so the game needs no image files. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-cash" viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="10" fill="#2fb344" stroke="#0c4d1a" stroke-width="2"/>
-    <circle cx="12" cy="12" r="7.2" fill="#4bd060" opacity=".55"/>
-    <path d="M12 6.4v11.2M14.8 9.1c-.5-.9-1.6-1.4-2.8-1.4-1.7 0-3 .9-3 2.3 0 1.3 1 2 2.9 2.4 2 .4 3 1 3 2.4s-1.3 2.4-3 2.4c-1.3 0-2.5-.6-3-1.6" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>
+  <symbol id="i-cash" viewBox="0 0 40 40">
+    <g transform="rotate(-14 20 20)"><rect x="6" y="11" width="28" height="17" rx="2.4" fill="#2a9a3c" stroke="#0c4d1a" stroke-width="2.4"/></g>
+    <g transform="rotate(7 20 20)">
+      <rect x="5" y="13" width="30" height="18" rx="2.4" fill="#55d468" stroke="#0c4d1a" stroke-width="2.4"/>
+      <rect x="8.5" y="16.4" width="23" height="11.2" rx="1.6" fill="none" stroke="#1f7a2c" stroke-width="1.4"/>
+      <circle cx="20" cy="22" r="5.2" fill="#f1ffe8" stroke="#1f7a2c" stroke-width="1.4"/>
+      <path d="M20 18.6v6.8M22 20.2c-.4-.5-1.1-.8-1.9-.8-1 0-1.8.5-1.8 1.3 0 .8.7 1.1 1.8 1.3 1.2.2 1.9.6 1.9 1.4 0 .8-.8 1.3-1.9 1.3-.8 0-1.6-.3-2-.9" fill="none" stroke="#1f7a2c" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M8 15.6c2-1 5-1.6 8-1.6" stroke="#c8ffd0" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".8"/>
+    </g>
   </symbol>
-  <symbol id="i-donut" viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="10" fill="#f7a8c4" stroke="#5a1a3a" stroke-width="2"/>
-    <circle cx="12" cy="12" r="9" fill="none" stroke="#e0568e" stroke-width="3.4" stroke-dasharray="1.6 4.4" stroke-linecap="round"/>
-    <circle cx="12" cy="12" r="3.4" fill="#fffdf3" stroke="#5a1a3a" stroke-width="2"/>
-    <path d="M7.2 8.2c1-1.6 2.7-2.6 4.6-2.7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>
+  <symbol id="i-donut" viewBox="0 0 40 40">
+    <circle cx="20" cy="21.5" r="15.4" fill="#e8a35a" stroke="#5a1a3a" stroke-width="2.8"/>
+    <circle cx="20" cy="19.5" r="15.4" fill="#ff8fc0" stroke="#5a1a3a" stroke-width="2.8"/>
+    <path d="M6.6 21.5c2 6.5 7.6 10.2 13.4 10.2s11.4-3.7 13.4-10.2c-.8-2.2-3.2-1.6-4.4.6-1.6 2.8-4.6 4.6-9 4.6s-7.4-1.8-9-4.6c-1.2-2.2-3.6-2.8-4.4-.6z" fill="#f4569c" opacity=".55"/>
+    <g stroke-linecap="round" stroke-width="2.3" fill="none">
+      <path d="M10.5 14.8l3-2" stroke="#fff6f9"/><path d="M18.6 9.6l2.6.8" stroke="#ffe14d"/><path d="M27.6 12.4l2.2 1.8" stroke="#8fe0ff"/>
+      <path d="M31 19.2l2.6.6" stroke="#7be06b"/><path d="M8.6 20.6l2.4-.6" stroke="#ffe14d"/><path d="M13.4 24.4l2.2 1.2" stroke="#8fe0ff"/>
+      <path d="M25 24.6l2.4-.4" stroke="#fff6f9"/><path d="M20.2 11.2l1.6-1.4" stroke="#7be06b"/>
+    </g>
+    <circle cx="20" cy="19.5" r="5.4" fill="#fff7ea" stroke="#5a1a3a" stroke-width="2.6"/>
+    <path d="M12.4 13.4c1.8-2.6 4.6-4.2 7.4-4.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".65"/>
   </symbol>
-  <symbol id="i-hammer" viewBox="0 0 24 24">
-    <path d="M4 20l8.6-8.6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
-    <path d="M4 20l8.6-8.6" fill="none" stroke="#0d3c6a" stroke-width="1.2" stroke-linecap="round" opacity=".45"/>
-    <path d="M11.4 8.2l4.2-4.2 5 5-4.2 4.2z" fill="#ffe95c" stroke="#0d3c6a" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M13.6 3.8l6.6 6.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+  <symbol id="i-gift" viewBox="0 0 40 40">
+    <rect x="7" y="17.5" width="26" height="18" rx="3" fill="#ffc928" stroke="#4a2c00" stroke-width="2.6"/>
+    <rect x="4.6" y="12.6" width="30.8" height="7.4" rx="2.4" fill="#ffe05a" stroke="#4a2c00" stroke-width="2.6"/>
+    <path d="M20 12.4c-4-7.4-11.6-6.4-11.6-1.6 0 2.6 4.6 3.6 11.6 1.6z" fill="#ffa71c" stroke="#4a2c00" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M20 12.4c4-7.4 11.6-6.4 11.6-1.6 0 2.6-4.6 3.6-11.6 1.6z" fill="#ffa71c" stroke="#4a2c00" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="17" y="12.2" width="6" height="23.4" fill="#ff8a1c" stroke="#4a2c00" stroke-width="2.2"/>
+    <circle cx="20" cy="12.4" r="2.8" fill="#ffd23e" stroke="#4a2c00" stroke-width="2"/>
+    <path d="M10.6 20.4v11" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".28"/>
   </symbol>
-  <symbol id="i-box" viewBox="0 0 24 24">
-    <path d="M3.5 8.5L12 4l8.5 4.5v7L12 20l-8.5-4.5z" fill="#ffe08a" stroke="#0d3c6a" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M3.5 8.5L12 13l8.5-4.5M12 13v7" fill="none" stroke="#0d3c6a" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M7.8 6.2L16.3 10.7" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
-  </symbol>
-  <symbol id="i-move" viewBox="0 0 24 24">
-    <path d="M12 2.8v18.4M2.8 12h18.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-    <path d="M12 2.8l-3 3.2M12 2.8l3 3.2M12 21.2l-3-3.2M12 21.2l3-3.2M2.8 12l3.2-3M2.8 12l3.2 3M21.2 12l-3.2-3M21.2 12l-3.2 3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  </symbol>
-  <symbol id="i-tasks" viewBox="0 0 24 24">
-    <rect x="4.5" y="4" width="15" height="17" rx="2.6" fill="#fff8e0" stroke="#4a2c00" stroke-width="2"/>
-    <rect x="8" y="2.2" width="8" height="4" rx="1.6" fill="#ffd23e" stroke="#4a2c00" stroke-width="2"/>
-    <path d="M8 10.4l1.8 1.8 3-3.2M8 15.6l1.8 1.8 3-3.2" fill="none" stroke="#2a9a38" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M14.6 11.6h2.6M14.6 16.4h2.6" fill="none" stroke="#4a2c00" stroke-width="2" stroke-linecap="round"/>
+  <symbol id="i-tasks" viewBox="0 0 40 40">
+    <rect x="7.6" y="6" width="24.8" height="30.4" rx="3.2" fill="#8b5a2b" stroke="#3a2300" stroke-width="2.6"/>
+    <rect x="11" y="10.4" width="18" height="23" rx="1.8" fill="#fffdf3" stroke="#3a2300" stroke-width="1.8"/>
+    <rect x="14" y="3.4" width="12" height="6.4" rx="2.2" fill="#c9ced6" stroke="#3a2300" stroke-width="2.2"/>
+    <path d="M14 17.6l4 4 7.4-8.4" fill="none" stroke="#2ea83c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15 26.6h10M15 30.2h6.6" stroke="#9aa3ad" stroke-width="1.9" stroke-linecap="round"/>
   </symbol>
   <symbol id="i-menu" viewBox="0 0 24 24">
     <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
@@ -59,38 +65,170 @@
     <path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z" fill="#bfe6a0" stroke="#0d3c6a" stroke-width="2" stroke-linejoin="round"/>
     <path d="M9 4v13.5M15 6.5V20" fill="none" stroke="#0d3c6a" stroke-width="1.8"/>
   </symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24">
+    <path d="M4 20l8.6-8.6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M11.4 8.2l4.2-4.2 5 5-4.2 4.2z" fill="#ffe95c" stroke="#0d3c6a" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M13.6 3.8l6.6 6.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+  </symbol>
+  <symbol id="i-box" viewBox="0 0 24 24">
+    <path d="M3.5 8.5L12 4l8.5 4.5v7L12 20l-8.5-4.5z" fill="#ffe08a" stroke="#0d3c6a" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M3.5 8.5L12 13l8.5-4.5M12 13v7" fill="none" stroke="#0d3c6a" stroke-width="2" stroke-linejoin="round"/>
+  </symbol>
+  <!-- Bart head: left rail / characters -->
+  <symbol id="i-bart" viewBox="0 0 40 40">
+    <path d="M10.5 22l-2.2-11.4 4.6 3.2.2-7.4 4.4 4.4 1.2-7.6 4.2 5.6 2.6-7.2 3 6.4 4.8-5.2-1.4 8.4 4.8-3.2-2.8 11z" fill="#ffd90f" stroke="#20232a" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="9.5" y="13" width="22" height="23" rx="9" fill="#ffd90f" stroke="#20232a" stroke-width="2.4"/>
+    <circle cx="9.6" cy="25.4" r="3.2" fill="#ffd90f" stroke="#20232a" stroke-width="2"/>
+    <ellipse cx="17.4" cy="21.4" rx="4.8" ry="6" fill="#fff" stroke="#20232a" stroke-width="2"/>
+    <ellipse cx="27.2" cy="21.4" rx="4.8" ry="6" fill="#fff" stroke="#20232a" stroke-width="2"/>
+    <circle cx="19.6" cy="22.6" r="2" fill="#20232a"/><circle cx="29.4" cy="22.6" r="2" fill="#20232a"/>
+    <ellipse cx="31.4" cy="28.6" rx="4.4" ry="4.8" fill="#ffd90f" stroke="#20232a" stroke-width="2"/>
+    <path d="M21 31.8c1.6 2 4.6 2.4 6.8 1.2" fill="none" stroke="#20232a" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M10.5 33.4c1.6 3 5 4.6 9 4.6s7.4-1.6 9-4.6" fill="none" stroke="#f58220" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <!-- isometric town building: inventory -->
+  <symbol id="i-town" viewBox="0 0 40 40">
+    <path d="M4 29.5l16-7.6 16 7.6-16 7.6z" fill="#cfe2f2" stroke="#16395e" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M8.6 27.2V15.4L20 9.8v12.2z" fill="#bfe3ff" stroke="#16395e" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M20 9.8l11.4 5.6v11.8L20 22z" fill="#86c8f4" stroke="#16395e" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M20 5.4l11.4 5-11.4 5-11.4-5z" fill="#e8f6ff" stroke="#16395e" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M11.4 18.6v9.2M14.8 20.2v9.2M18.2 21.8v9.2" stroke="#16395e" stroke-width="2" stroke-linecap="round"/>
+    <path d="M23.6 24.4v5.4M26.8 23v5.4M30 21.6v5.4" stroke="#2b6ea6" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="20" cy="6.2" rx="5.6" ry="2.8" fill="#d8f0ff" stroke="#16395e" stroke-width="2"/>
+  </symbol>
+  <!-- handshake: awards -->
+  <symbol id="i-hands" viewBox="0 0 40 40">
+    <path d="M2.6 15.6l8.4-4.4 6.4 7.2-7 5.4-8.2-4.2z" fill="#3d9fe0" stroke="#12324f" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M37.4 15.6L29 11.2l-6.4 7.2 7 5.4 8.2-4.2z" fill="#3d9fe0" stroke="#12324f" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M10.6 18.4c2.2-3.2 5.6-4.2 8.6-2l1.4 1 1.4-1c3-2.2 6.4-1.2 8.6 2l-3.2 4.4-3.6 5.2c-1.8 2.2-4.6 2.2-6.4.2l-1-1.2-1 1.2c-1.8 2-4.6 2-6.4-.2l-3.6-5.2z" fill="#ffd90f" stroke="#3a2600" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M15.4 22.6l5.2 4.2M25.4 22.4l-3.2 2.6M19.8 26.4l2.2 1.8" fill="none" stroke="#3a2600" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <!-- tree: decorations -->
+  <symbol id="i-tree" viewBox="0 0 40 40">
+    <rect x="17" y="25" width="6" height="11" rx="2.4" fill="#8a5a32" stroke="#2c1600" stroke-width="2.2"/>
+    <path d="M20 3.6c3.2-1.2 7.4.8 8.6 4.2 4.2.2 7.2 4.4 6 8.4 2.2 3.2 1 7.4-2.2 8.6 1 3.2-2.2 6.4-5.4 6.2-2 2.2-5.2 2.2-7.2 0-3.2.2-6.4-3-5.4-6.2-3.2-1.2-4.4-5.4-2.2-8.6-1.2-4 1.8-8.2 6-8.4 0-1.8 1-3.4 1.8-4.2z" fill="#5cb347" stroke="#20400f" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M13.6 16.4c.2-4 3-7.2 7-8.2" fill="none" stroke="#a5e08a" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M26.4 25.4c1.8-.2 3.2-1.6 3.2-3.2" fill="none" stroke="#2f6b23" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <!-- blue XP book: bottom-left -->
+  <symbol id="i-book" viewBox="0 0 64 64">
+    <g transform="rotate(-15 32 32)">
+      <rect x="11" y="7" width="44" height="52" rx="6" fill="#2f86e0" stroke="#0d2c52" stroke-width="3.6"/>
+      <rect x="11" y="7" width="12" height="52" rx="6" fill="#1c5cb4" stroke="#0d2c52" stroke-width="3.6"/>
+      <rect x="11" y="7" width="44" height="9" rx="4.5" fill="#6fb8ff" opacity=".55"/>
+      <rect x="28" y="15" width="23" height="9" rx="2.4" fill="#eaf6ff" opacity=".92"/>
+      <path d="M30 23h19M30 29h19M30 35h13" stroke="#a6d4ff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+      <path d="M26 7v18l4-3.4 4 3.4V7z" fill="#ffd23e" stroke="#0d2c52" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M16 14v7M16 26v7M16 38v7M16 50v4" stroke="#0d2c52" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <!-- yellow crossed arrows: edit / move -->
+  <symbol id="i-edit" viewBox="0 0 64 64">
+    <path d="M17 17l30 30M47 17L17 47" fill="none" stroke="#3a2600" stroke-width="12" stroke-linecap="round"/>
+    <path d="M17 17l30 30M47 17L17 47" fill="none" stroke="#ffd21e" stroke-width="6.4" stroke-linecap="round"/>
+    <g fill="#ffd21e" stroke="#3a2600" stroke-width="3" stroke-linejoin="round">
+      <path d="M4 4l15 3.6-11.4 11.4z"/>
+      <path d="M60 4l-3.6 15-11.4-11.4z"/>
+      <path d="M4 60l3.6-15 11.4 11.4z"/>
+      <path d="M60 60l-15-3.6 11.4-11.4z"/>
+    </g>
+  </symbol>
+  <!-- hammer: build -->
+  <symbol id="i-build" viewBox="0 0 64 64">
+    <g transform="rotate(42 32 32)">
+      <rect x="28.4" y="21" width="8.4" height="39" rx="3.4" fill="#c98a4b" stroke="#2c1600" stroke-width="3"/>
+      <rect x="31" y="26" width="2.6" height="29" rx="1.3" fill="#f0b878" opacity=".75"/>
+      <path d="M11 5.6h34c3.8 0 5.2 2.4 5.2 5.2v6.4c0 3-1.8 5-4.8 5H11c-3 0-4.8-2-4.8-5v-6.4c0-2.8 1.8-5.2 4.8-5.2z" fill="#c9d2dc" stroke="#20232a" stroke-width="3.2"/>
+      <path d="M11.4 9h32" stroke="#f4f8fc" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+      <path d="M46 9.4h8.6c2.2 0 4 1.6 4 4.2s-1.8 4.6-4 4.6H46" fill="none" stroke="#20232a" stroke-width="3.2" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+  <!-- Homer and Bart heads: characters corner button -->
+  <symbol id="i-duo" viewBox="0 0 64 64">
+    <path d="M4 30l-1.4-10 4.6 3.4V16l4.4 4.4 1-6.2 4.2 4.2 2-5.6 3 5 4-4.4-1.4 7.4 4.2-2.2-2.6 12z" fill="#ffd90f" stroke="#20232a" stroke-width="2.2" stroke-linejoin="round"/>
+    <rect x="4.6" y="22" width="19" height="21" rx="8" fill="#ffd90f" stroke="#20232a" stroke-width="2.4"/>
+    <ellipse cx="11" cy="30.4" rx="3.9" ry="5" fill="#fff" stroke="#20232a" stroke-width="1.9"/>
+    <ellipse cx="18.6" cy="30.4" rx="3.9" ry="5" fill="#fff" stroke="#20232a" stroke-width="1.9"/>
+    <circle cx="12.8" cy="31.6" r="1.6" fill="#20232a"/><circle cx="20.4" cy="31.6" r="1.6" fill="#20232a"/>
+    <path d="M7 44c2.4 3.6 8.4 4.8 12.6 1.6" fill="none" stroke="#f58220" stroke-width="4.6" stroke-linecap="round"/>
+    <path d="M26.4 61c2-7 8.4-11 16-11s14 4 16 11z" fill="#f7f7f7" stroke="#20232a" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="42" cy="35.6" r="17.6" fill="#ffd90f" stroke="#20232a" stroke-width="2.8"/>
+    <circle cx="25" cy="39" r="3.8" fill="#ffd90f" stroke="#20232a" stroke-width="2.2"/>
+    <path d="M31 15.6c2.2-4 6.4-6 10.6-5.2M37 13.6c2.4-3 6-4 9.4-3" fill="none" stroke="#20232a" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M33 44.4c.2-2.6 1.6-4.2 3.4-4.6" fill="none" stroke="#20232a" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="56" cy="43.4" rx="9.4" ry="8.6" fill="#ffe04a" stroke="#20232a" stroke-width="2.4"/>
+    <path d="M52 43.4c0-2.6 1.6-4.2 3.6-4.4" fill="none" stroke="#20232a" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="37.6" cy="30" rx="5.2" ry="6.8" fill="#fff" stroke="#20232a" stroke-width="2.1"/>
+    <ellipse cx="49.4" cy="31" rx="5.2" ry="6.8" fill="#fff" stroke="#20232a" stroke-width="2.1"/>
+    <circle cx="39.8" cy="31.4" r="2" fill="#20232a"/><circle cx="51.6" cy="32.4" r="2" fill="#20232a"/>
+    <path d="M49 51c2.6 2 6.4 1.8 8.6-.6" fill="none" stroke="#20232a" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
 </svg>
 <div id="app">
   <canvas id="game" aria-label="Springfield town map"></canvas>
 
   <div id="ui">
-    <div id="hud-top">
-      <div class="hud-group">
-        <div id="level-badge" title="Level"><span id="level-num">1</span></div>
-        <div id="xp-wrap" title="Experience">
-          <div id="xp-bar"><div id="xp-fill"></div></div>
-          <div id="xp-text">0 / 40 XP</div>
+    <!-- top-left: profile, level, stars, cash, donuts -->
+    <section id="panel-tl" class="toon-panel" aria-label="Town status">
+      <div class="tl-main">
+        <div class="avatar" id="avatar" title="Homer Simpson"><canvas id="avatar-canvas" width="96" height="96"></canvas></div>
+        <div class="tl-col">
+          <div class="tl-level">Level <span class="level-num">1</span></div>
+          <div id="conform" class="stars-wrap" title="Conform-o-meter"><span id="conform-stars">☆☆☆☆☆</span><span id="conform-bonus">+0%</span></div>
+          <div id="xp-mini" class="xp-mini">
+            <div class="xp-line"><span class="xp-cap">XP</span><span class="xp-text">0/40</span></div>
+            <div class="xp-bar"><div class="xp-fill"></div></div>
+          </div>
         </div>
       </div>
-      <div class="hud-group">
-        <div class="pill cash" id="cash-pill" title="Cash"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-cash"/></svg></span><span id="cash-val">0</span></div>
-        <div class="pill donut" id="donut-pill" title="Donuts"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-donut"/></svg></span><span id="donut-val">0</span></div>
-        <button id="btn-menu" class="round-btn" title="Menu" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
+      <div class="tl-cur">
+        <div class="cur cash" id="cash-pill" title="Cash"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-cash"/></svg><span class="cash-val">0</span></div>
+        <div class="cur donut" id="donut-pill" title="Donuts"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-donut"/></svg><span class="donut-val">0</span></div>
+        <button class="more-btn" title="How to get donuts">Get More</button>
       </div>
+    </section>
+
+    <!-- top-right: gift, tasks, menu -->
+    <div id="tr-btns">
+      <button id="btn-gift" class="toon-sq" title="Daily challenges" aria-label="Daily challenges"><svg class="ic" viewBox="0 0 40 40"><use href="#i-gift"/></svg><span id="daily-badge" class="badge-num zero">0</span></button>
+      <button id="btn-quests" class="toon-sq" title="Tasks" aria-label="Tasks"><svg class="ic" viewBox="0 0 40 40"><use href="#i-tasks"/></svg><span id="quest-badge" class="badge-num">0</span></button>
+      <button id="btn-menu" class="toon-sq small" title="Menu" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
     </div>
 
-    <div id="hud-bottom">
-      <div class="hud-group bottom-left">
-        <button id="btn-quests" class="cbtn tasks"><svg class="ic" viewBox="0 0 24 24"><use href="#i-tasks"/></svg><span class="lbl">Tasks</span> <span id="quest-badge" class="badge-num">0</span></button>
-        <div id="conform" title="Conform-o-meter"><span id="conform-stars">☆☆☆☆☆</span><span id="conform-bonus">+0%</span></div>
+    <!-- left vertical rail -->
+    <nav id="rail" aria-label="Shortcuts">
+      <button id="btn-chars" class="rail-btn" title="Characters" aria-label="Characters"><svg class="ic" viewBox="0 0 40 40"><use href="#i-bart"/></svg></button>
+      <button id="btn-inventory" class="rail-btn" title="Buildings and inventory" aria-label="Inventory"><svg class="ic" viewBox="0 0 40 40"><use href="#i-town"/></svg></button>
+      <button id="btn-awards" class="rail-btn" title="Awards" aria-label="Awards"><svg class="ic" viewBox="0 0 40 40"><use href="#i-hands"/></svg></button>
+      <button id="btn-decor" class="rail-btn" title="Trees and decorations" aria-label="Trees and decorations"><svg class="ic" viewBox="0 0 40 40"><use href="#i-tree"/></svg></button>
+    </nav>
+
+    <!-- bottom-left: XP book panel -->
+    <section id="panel-bl" class="toon-panel" aria-label="Level and experience">
+      <button id="btn-book" class="book-btn" title="Tasks" aria-label="Tasks"><svg class="ic" viewBox="0 0 64 64"><use href="#i-book"/></svg></button>
+      <div class="bl-col">
+        <div class="bl-level">Level <span class="level-num">1</span></div>
+        <div class="xp-line"><span class="xp-cap">XP</span><span class="xp-text">0/40</span></div>
+        <div class="xp-bar"><div class="xp-fill"></div></div>
+        <div class="tl-cur">
+          <div class="cur cash" title="Cash"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-cash"/></svg><span class="cash-val">0</span></div>
+          <div class="cur donut" title="Donuts"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-donut"/></svg><span class="donut-val">0</span></div>
+          <button class="more-btn" title="How to get donuts">Get More</button>
+        </div>
       </div>
-      <div class="hud-group bottom-right">
-        <button id="btn-zoom-out" class="cbtn sq" title="Zoom out" aria-label="Zoom out"><svg class="ic" viewBox="0 0 24 24"><use href="#i-minus"/></svg></button>
-        <button id="btn-zoom-in" class="cbtn sq" title="Zoom in" aria-label="Zoom in"><svg class="ic" viewBox="0 0 24 24"><use href="#i-plus"/></svg></button>
-        <button id="btn-inventory" class="cbtn" title="Inventory"><svg class="ic" viewBox="0 0 24 24"><use href="#i-box"/></svg><span class="lbl">Inventory</span></button>
-        <button id="btn-move" class="cbtn" title="Move buildings and decorations"><svg class="ic" viewBox="0 0 24 24"><use href="#i-move"/></svg><span class="lbl">Edit</span></button>
-        <button id="btn-build" class="cbtn primary" title="Open the shop (B)"><svg class="ic" viewBox="0 0 24 24"><use href="#i-hammer"/></svg><span class="lbl">Build</span></button>
-      </div>
+    </section>
+
+    <!-- right: zoom -->
+    <div id="zoom-btns">
+      <button id="btn-zoom-in" class="zoom-btn" title="Zoom in" aria-label="Zoom in"><svg class="ic" viewBox="0 0 24 24"><use href="#i-plus"/></svg></button>
+      <button id="btn-zoom-out" class="zoom-btn" title="Zoom out" aria-label="Zoom out"><svg class="ic" viewBox="0 0 24 24"><use href="#i-minus"/></svg></button>
+    </div>
+
+    <!-- bottom-right: characters, edit, build -->
+    <div id="br-btns">
+      <button id="btn-chars-big" class="big-btn" title="Characters" aria-label="Characters"><svg class="ic" viewBox="0 0 64 64"><use href="#i-duo"/></svg></button>
+      <button id="btn-move" class="big-btn" title="Move buildings and decorations" aria-label="Edit layout"><svg class="ic" viewBox="0 0 64 64"><use href="#i-edit"/></svg></button>
+      <button id="btn-build" class="big-btn" title="Build — open the shop (B)" aria-label="Build"><svg class="ic" viewBox="0 0 64 64"><use href="#i-build"/></svg></button>
     </div>
 
     <div id="place-bar" class="hidden">
