@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset import dashboard — Tapped Out Revival</title>
+<style>
+  :root { --bg: #0f1b2b; --card: #182a40; --line: #2a4363; --ink: #eaf2ff; --muted: #9fb4cf; --ok: #59d67c; --wait: #ffd90f; --bad: #ff6b5e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.45; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.45rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 22px 0 8px; color: #cfe0f7; }
+  p.sub { color: var(--muted); margin: 0 0 16px; font-size: .92rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .card .num { font-size: 1.7rem; font-weight: 800; }
+  .card .lbl { color: var(--muted); font-size: .82rem; }
+  .num.ok { color: var(--ok); } .num.wait { color: var(--wait); } .num.bad { color: var(--bad); }
+  .bar { height: 14px; background: #0b1524; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; margin: 6px 0 4px; }
+  .bar > div { height: 100%; background: linear-gradient(90deg, #59d67c, #9cf0a8); width: 0; transition: width .4s; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: .92rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; }
+  td.r, th.r { text-align: right; }
+  tr:last-child td { border-bottom: 0; }
+  .btn { display: inline-block; border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; background: #2f66c4; color: #fff; font-size: .95rem; }
+  .btn:hover { background: #3c78dc; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  code { background: #0b1524; border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; font-size: .88em; }
+  .muted { color: var(--muted); }
+  .log { font-size: .86rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .log div { padding: 6px 10px; border-bottom: 1px solid var(--line); display: flex; gap: 8px; flex-wrap: wrap; }
+  .log div:last-child { border-bottom: 0; }
+  .tag { border-radius: 6px; padding: 0 6px; font-weight: 700; font-size: .78rem; min-width: 54px; text-align: center; }
+  .tag.imported { background: rgba(89,214,124,.18); color: var(--ok); }
+  .tag.skipped { background: rgba(159,180,207,.18); color: var(--muted); }
+  .tag.failed { background: rgba(255,107,94,.18); color: var(--bad); }
+  .notice { background: #1b2f4a; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: .9rem; color: #cfe0f7; }
+  ol.steps { margin: 8px 0 0; padding-left: 1.25rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Asset import dashboard</h1>
+  <p class="sub">The Simpsons: Tapped Out revival — catalog of wanted sheets and the state of the imports from <code>assets/inbox/</code>.</p>
+
+  <div class="notice">
+    This dashboard shows files the project owner has downloaded and uploaded to <code>assets/inbox/</code>.
+    Nothing is downloaded from the Spriters Resource site by this project.
+    <ol class="steps">
+      <li>Open the sheet page (link in the table below), download the PNG or ZIP in your browser.</li>
+      <li>Upload it to <code>assets/inbox/</code> on GitHub (split ZIPs over 25 MB with <a href="split-zip.html" style="color:#8fc2ff">split-zip.html</a>).</li>
+      <li>Run the importer: <code>python3 tools/import_assets.py</code>. Run it again to resume or to import new files.</li>
+      <li>Pull / refresh this page. The numbers below come from <code>assets/catalog.json</code> and <code>assets/import-log.json</code>.</li>
+    </ol>
+  </div>
+
+  <h2>Overview</h2>
+  <div class="cards">
+    <div class="card"><div class="num" id="cTotal">–</div><div class="lbl">Assets discovered (catalog)</div></div>
+    <div class="card"><div class="num ok" id="cDone">–</div><div class="lbl">Imported (in library)</div></div>
+    <div class="card"><div class="num wait" id="cWait">–</div><div class="lbl">Awaiting upload</div></div>
+    <div class="card"><div class="num bad" id="cFail">–</div><div class="lbl">Failed downloads / imports</div></div>
+    <div class="card"><div class="num" id="cSkip">–</div><div class="lbl">Skipped (duplicates / no match)</div></div>
+  </div>
+  <p class="sub" style="margin-top:10px">Current category: <strong id="cCat">–</strong> &nbsp;·&nbsp; Files in library: <strong id="cFiles">–</strong> &nbsp;·&nbsp; Library size: <strong id="cSize">–</strong></p>
+  <div class="bar"><div id="bar"></div></div>
+  <p class="sub" id="pct">Progress: –</p>
+
+  <div class="row">
+    <button class="btn" id="resume">Resume import</button>
+    <span class="muted" id="resumeMsg">Resume = run the importer again. It skips files that are already imported.</span>
+  </div>
+
+  <h2>By category</h2>
+  <table id="cats">
+    <thead><tr><th>Category</th><th class="r">Discovered</th><th class="r">Imported</th><th class="r">Awaiting</th><th class="r">Failed</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>Wanted sheets</h2>
+  <table id="list">
+    <thead><tr><th>Priority</th><th>Name</th><th>Category</th><th>Game id</th><th>Format</th><th>Status</th><th>Source page</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>Recent import log</h2>
+  <div class="log" id="log"></div>
+</div>
+
+<script>
+(function () {
+  const PRIO = { 'Characters': 1, 'Buildings': 2, 'Terrain': 3, 'Roads': 3, 'Character portraits': 4, 'Decorations': 5, 'Interface': 6, 'Minigames': 7 };
+  const fmtBytes = (n) => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB';
+  const $ = (id) => document.getElementById(id);
+  let cat = null, log = null;
+  function show(catalog, importLog) {
+    cat = catalog; log = importLog || { entries: [] };
+    const assets = cat.assets || [];
+    const by = (s) => assets.filter((a) => (a.status || 'awaiting_upload') === s);
+    const done = by('imported'), wait = by('awaiting_upload'), fail = by('failed');
+    const skipped = (log.entries || []).filter((e) => e.status === 'skipped').length;
+    $('cTotal').textContent = assets.length;
+    $('cDone').textContent = done.length;
+    $('cWait').textContent = wait.length;
+    $('cFail').textContent = fail.length;
+    $('cSkip').textContent = skipped;
+    $('cFiles').textContent = done.reduce((s, a) => s + ((a.import && a.import.files) || 0), 0);
+    $('cSize').textContent = fmtBytes(done.reduce((s, a) => s + ((a.import && a.import.bytes) || 0), 0));
+    const pct = assets.length ? Math.round(done.length / assets.length * 100) : 0;
+    $('bar').style.width = pct + '%';
+    $('pct').textContent = 'Progress: ' + pct + '% (' + done.length + ' of ' + assets.length + ' catalog entries imported)';
+    const last = (log.entries || []).slice().reverse().find((e) => e.status === 'imported');
+    $('cCat').textContent = last ? (last.category || '?') + ' (last imported: ' + last.candidate + ')' : 'none imported yet';
+
+    // category table
+    const cats = cat.categories || [];
+    const tbody = $('cats').querySelector('tbody');
+    tbody.innerHTML = '';
+    cats.forEach((c) => {
+      const list = assets.filter((a) => a.category === c);
+      if (!list.length) return;
+      const tr = document.createElement('tr');
+      const s = (x) => list.filter((a) => (a.status || 'awaiting_upload') === x).length;
+      tr.innerHTML = '<td>' + c + '</td><td class="r">' + list.length + '</td><td class="r">' + s('imported') +
+        '</td><td class="r">' + s('awaiting_upload') + '</td><td class="r">' + s('failed') + '</td>';
+      tbody.appendChild(tr);
+    });
+
+    // wanted list, sorted by priority then category then name
+    const rows = assets.map((a, i) => ({ a, i })).sort((x, y) =>
+      ((PRIO[x.a.category] || 9) - (PRIO[y.a.category] || 9)) || (x.i - y.i)).map((x) => x.a);
+    const lb = $('list').querySelector('tbody');
+    lb.innerHTML = '';
+    rows.forEach((a) => {
+      const tr = document.createElement('tr');
+      const st = a.status || 'awaiting_upload';
+      const cls = st === 'imported' ? 'imported' : (st === 'failed' ? 'failed' : 'skipped');
+      const link = a.source_page ? '<a href="' + a.source_page + '" target="_blank" rel="noopener" style="color:#8fc2ff">open</a>' : '';
+      tr.innerHTML = '<td>' + (PRIO[a.category] || 9) + '</td><td>' + esc(a.name || '') +
+        (a.note ? '<div class="muted" style="font-size:.8rem">' + esc(a.note) + '</div>' : '') +
+        '</td><td>' + esc(a.category || '') + '</td><td>' + esc(a.game_id || '—') + '</td><td>' + esc(a.format || '') +
+        '</td><td><span class="tag ' + cls + '">' + st.replace('awaiting_upload', 'awaiting') + '</span></td><td>' + link + '</td>';
+      lb.appendChild(tr);
+    });
+
+    // log
+    const lg = $('log');
+    lg.innerHTML = '';
+    const entries = (log.entries || []).slice(-12).reverse();
+    if (!entries.length) lg.innerHTML = '<div class="muted">No import run yet.</div>';
+    entries.forEach((e) => {
+      const d = document.createElement('div');
+      const st = e.status || '';
+      d.innerHTML = '<span class="tag ' + (st === 'imported' ? 'imported' : (st === 'failed' ? 'failed' : 'skipped')) + '">' + esc(st) + '</span>' +
+        '<span>' + esc(e.candidate || '') + '</span><span class="muted">' + esc(e.reason || e.error || (e.target ? e.target + (e.files ? ' · ' + e.files + ' files' : '') : '')) + '</span>';
+      lg.appendChild(d);
+    });
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+  $('resume').addEventListener('click', async () => {
+    const cmd = 'python3 tools/import_assets.py';
+    try { await navigator.clipboard.writeText(cmd); $('resumeMsg').textContent = 'Copied: ' + cmd + ' — run it in the project folder, then reload this page.'; }
+    catch (e) { $('resumeMsg').textContent = 'Run this in the project folder: ' + cmd + ' (then reload this page).'; }
+  });
+
+  Promise.all([
+    fetch('../assets/catalog.json', { cache: 'no-store' }).then((r) => r.json()),
+    fetch('../assets/import-log.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ entries: [] })),
+  ]).then(([c, l]) => show(c, l)).catch((e) => {
+    document.querySelector('.wrap').insertAdjacentHTML('afterbegin', '<p style="color:#ff6b5e">Could not load the catalog: ' + esc(e) + '</p>');
+  });
+})();
+</script>
+</body>
+</html>

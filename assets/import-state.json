@@ -1,0 +1,12 @@
+{
+ "imported": {
+  "884b3f3d522668508673cd1333a331a6592d9c1ae44702d88074fbace6c201e8": {
+   "key": "homer",
+   "category": "Characters",
+   "when": "2026-12-23T20:33:47Z",
+   "target": "assets/library/characters/homer",
+   "files": 3004,
+   "bytes": 54174585
+  }
+ }
+}

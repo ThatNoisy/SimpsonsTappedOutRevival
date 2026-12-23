@@ -1,0 +1,34 @@
+{
+ "entries": [
+  {
+   "when": "2026-12-23T20:33:47Z",
+   "candidate": "Mobile - The Simpsons_ Tapped Out - Homer Simpson - Homer.zip",
+   "kind": "parts",
+   "key": "homer",
+   "category": "Characters",
+   "status": "imported",
+   "target": "assets/library/characters/homer",
+   "files": 3004,
+   "bytes": 54174585,
+   "sha256": "884b3f3d522668508673cd1333a331a6592d9c1ae44702d88074fbace6c201e8"
+  },
+  {
+   "when": "2026-12-23T20:33:49Z",
+   "candidate": "Mobile - The Simpsons_ Tapped Out - Homer Simpson - Homer.zip",
+   "kind": "parts",
+   "key": "homer",
+   "category": "Characters",
+   "status": "skipped",
+   "reason": "same file already imported as homer",
+   "sha256": "884b3f3d522668508673cd1333a331a6592d9c1ae44702d88074fbace6c201e8"
+  }
+ ],
+ "updated": "2026-12-23T20:33:49Z",
+ "last_run": {
+  "when": "2026-12-23T20:33:49Z",
+  "candidates": 1,
+  "imported": 0,
+  "skipped": 1,
+  "failed": 0
+ }
+}

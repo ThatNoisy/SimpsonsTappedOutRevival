@@ -1,0 +1,1100 @@
+{
+ "generated": "2026-12-23",
+ "source": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+ "about": "Catalog of sheets seen on the public Spriters Resource listing for The Simpsons: Tapped Out. The assistant does not download from that site. The project owner downloads the sheets and uploads them to assets/inbox/; tools/import_assets.py then imports the uploads. Sheet names and asset links were read from the public listing; 'PNG sheet' format means the asset page was not opened, only the listing entry was seen.",
+ "site_section_counts": {
+  "Buildings": 1232,
+  "Decorations": 1717,
+  "Other Characters": 964,
+  "Homer Simpson": 55,
+  "Bart Simpson": 35,
+  "Lisa Simpson": 32,
+  "Marge Simpson": 26,
+  "Grampa": 13,
+  "Maggie Simpson": 9,
+  "Character Portraits": 12,
+  "Tiles": 9,
+  "Minigames": 2,
+  "Title Screen Artworks": 1,
+  "Character Conversation Icon": 1
+ },
+ "categories": [
+  "Characters",
+  "Buildings",
+  "Decorations",
+  "Terrain",
+  "Roads",
+  "Character portraits",
+  "Interface",
+  "Minigames"
+ ],
+ "category_notes": {
+  "Roads": "No road or pavement sheet was found in the confirmed listing. Game road tiles are drawn in code.",
+  "Terrain": "Tiles section: 9 sheets; 8 names not confirmed yet.",
+  "Interface": "No separate UI section was confirmed. The conversation icon (1 sheet) has no confirmed name.",
+  "Characters": "Priority 1: Homer, Marge, Bart, Lisa (and Maggie, catalog only)."
+ },
+ "assets": [
+  {
+   "key": "homer",
+   "name": "Homer",
+   "category": "Characters",
+   "section": "Homer Simpson",
+   "game_id": "homer",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/229180/",
+   "format": "ZIP, 3,004 PNG (52 MB)",
+   "status": "imported",
+   "match": [
+    "*homer*.zip",
+    "*homer*"
+   ],
+   "note": "Folder ZIP pack. Already uploaded as 3 parts in assets/inbox and partly integrated in the game.",
+   "import": {
+    "target": "assets/library/characters/homer",
+    "files": 3004,
+    "bytes": 54174585,
+    "sha256": "884b3f3d522668508673cd1333a331a6592d9c1ae44702d88074fbace6c201e8",
+    "when": "2026-12-23T20:33:47Z"
+   }
+  },
+  {
+   "key": "marge",
+   "name": "Marge",
+   "category": "Characters",
+   "section": "Marge Simpson",
+   "game_id": "marge",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/235273/",
+   "format": "PNG",
+   "status": "awaiting_upload",
+   "match": [
+    "*marge*"
+   ],
+   "note": "Single large PNG sheet."
+  },
+  {
+   "key": "bart",
+   "name": "Bart",
+   "category": "Characters",
+   "section": "Bart Simpson",
+   "game_id": "bart",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "sheet or ZIP (to check)",
+   "status": "awaiting_upload",
+   "match": [
+    "*bart*"
+   ],
+   "note": "Section confirmed (35 sheets). Look for a folder_zip pack like Homer's."
+  },
+  {
+   "key": "lisa",
+   "name": "Lisa",
+   "category": "Characters",
+   "section": "Lisa Simpson",
+   "game_id": "lisa",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "sheet or ZIP (to check)",
+   "status": "awaiting_upload",
+   "match": [
+    "*lisa*"
+   ],
+   "note": "Section confirmed (32 sheets). Look for a folder_zip pack like Homer's."
+  },
+  {
+   "key": "maggie",
+   "name": "Maggie",
+   "category": "Characters",
+   "section": "Maggie Simpson",
+   "game_id": null,
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/251969/",
+   "format": "ZIP or PNG (to check)",
+   "status": "awaiting_upload",
+   "match": [
+    "*maggie*"
+   ],
+   "note": "Not a character in the game yet; catalog only."
+  },
+  {
+   "key": "apu",
+   "name": "Apu",
+   "category": "Characters",
+   "section": "Other Characters",
+   "game_id": "apu",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/229454/",
+   "format": "PNG",
+   "status": "awaiting_upload",
+   "match": [
+    "*apu*"
+   ],
+   "note": ""
+  },
+  {
+   "key": "cletus",
+   "name": "Cletus",
+   "category": "Characters",
+   "section": "Other Characters",
+   "game_id": "cletus",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/235304/",
+   "format": "PNG",
+   "status": "awaiting_upload",
+   "match": [
+    "*cletus*"
+   ],
+   "note": ""
+  },
+  {
+   "key": "ned",
+   "name": "Flanders",
+   "category": "Characters",
+   "section": "Other Characters",
+   "game_id": "ned",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG or ZIP (to check)",
+   "status": "awaiting_upload",
+   "match": [
+    "*flanders*"
+   ],
+   "note": "Game id is ned; look for 'Flanders' (or 'Ned Flanders') in Other Characters."
+  },
+  {
+   "key": "milhouse",
+   "name": "Milhouse",
+   "category": "Characters",
+   "section": "Other Characters",
+   "game_id": "milhouse",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG",
+   "status": "awaiting_upload",
+   "match": [
+    "*milhouse*"
+   ],
+   "note": ""
+  },
+  {
+   "key": "willie",
+   "name": "Groundskeeper Willie",
+   "category": "Characters",
+   "section": "Other Characters",
+   "game_id": "willie",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG or ZIP (to check)",
+   "status": "awaiting_upload",
+   "match": [
+    "*willie*"
+   ],
+   "note": "Look for 'Willie' in Other Characters."
+  },
+  {
+   "key": "burns",
+   "name": "Mr. Burns",
+   "category": "Characters",
+   "section": "Other Characters",
+   "game_id": "burns",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG or ZIP (to check)",
+   "status": "awaiting_upload",
+   "match": [
+    "*burns*"
+   ],
+   "note": "Look for 'Burns' (base sheet, not Baron Burns) in Other Characters."
+  },
+  {
+   "key": "moe",
+   "name": "Moe",
+   "category": "Characters",
+   "section": "Other Characters",
+   "game_id": "moe",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG",
+   "status": "awaiting_upload",
+   "match": [
+    "*moe*"
+   ],
+   "note": ""
+  },
+  {
+   "key": "lovejoy",
+   "name": "Reverend Lovejoy",
+   "category": "Characters",
+   "section": "Other Characters",
+   "game_id": "lovejoy",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG or ZIP (to check)",
+   "status": "awaiting_upload",
+   "match": [
+    "*lovejoy*"
+   ],
+   "note": "Look for 'Lovejoy' in Other Characters."
+  },
+  {
+   "key": "wiggum",
+   "name": "Chief Wiggum",
+   "category": "Characters",
+   "section": "Other Characters",
+   "game_id": "wiggum",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG or ZIP (to check)",
+   "status": "awaiting_upload",
+   "match": [
+    "*wiggum*"
+   ],
+   "note": "Look for 'Wiggum' in Other Characters."
+  },
+  {
+   "key": "skinner",
+   "name": "Principal Skinner",
+   "category": "Characters",
+   "section": "Other Characters",
+   "game_id": "skinner",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG or ZIP (to check)",
+   "status": "awaiting_upload",
+   "match": [
+    "*skinner*"
+   ],
+   "note": "Look for 'Skinner' in Other Characters."
+  },
+  {
+   "key": "frink",
+   "name": "Professor Frink",
+   "category": "Characters",
+   "section": "Other Characters",
+   "game_id": "frink",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG or ZIP (to check)",
+   "status": "awaiting_upload",
+   "match": [
+    "*frink*"
+   ],
+   "note": "Look for 'Frink' in Other Characters."
+  },
+  {
+   "key": "grampa",
+   "name": "Grampa",
+   "category": "Characters",
+   "section": "Grampa",
+   "game_id": "grampa",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG or ZIP (to check)",
+   "status": "awaiting_upload",
+   "match": [
+    "*grampa*"
+   ],
+   "note": "Grampa section confirmed (13 sheets)."
+  },
+  {
+   "key": "simpson_house",
+   "name": "Simpson House",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "simpson_house",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/233812/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*simpson house*"
+   ],
+   "note": "Link confirmed."
+  },
+  {
+   "key": "flanders_house",
+   "name": "Flanders House",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "flanders_house",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/235446/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*flanders house*"
+   ],
+   "note": "Link confirmed."
+  },
+  {
+   "key": "kwik_e_mart",
+   "name": "Kwik-E-Mart",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "kwik_e_mart",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/235902/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*kwik-e-mart*"
+   ],
+   "note": "Link confirmed."
+  },
+  {
+   "key": "moes_tavern",
+   "name": "Moe's Tavern",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "moes_tavern",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/236108/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*moe's tavern*"
+   ],
+   "note": "Link confirmed."
+  },
+  {
+   "key": "springfield_school",
+   "name": "Springfield Elementary",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "springfield_school",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/235448/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*springfield elementary*"
+   ],
+   "note": "Link confirmed."
+  },
+  {
+   "key": "control_building",
+   "name": "Control Building",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "control_building",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/233533/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*control building*"
+   ],
+   "note": "Power plant part."
+  },
+  {
+   "key": "cooling_towers",
+   "name": "Cooling Towers",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "cooling_towers",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/233527/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*cooling towers*"
+   ],
+   "note": "Power plant part."
+  },
+  {
+   "key": "first_church",
+   "name": "First Church of Springfield",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "first_church",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/234701/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*first church of springfield*"
+   ],
+   "note": "Link confirmed."
+  },
+  {
+   "key": "springfield_library",
+   "name": "Springfield Library",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "springfield_library",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/235088/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*springfield library*"
+   ],
+   "note": "Link confirmed."
+  },
+  {
+   "key": "muntz_house",
+   "name": "Muntz House",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "muntz_house",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*muntz house*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "brown_house",
+   "name": "Brown House",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "brown_house",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*brown house*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "purple_house",
+   "name": "Purple House",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "purple_house",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*purple house*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "blue_house",
+   "name": "Blue House",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "blue_house",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*blue house*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "van_houten_house",
+   "name": "Van Houten House",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "van_houten_house",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*van houten house*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "pink_house",
+   "name": "Pink House",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "pink_house",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*pink house*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "white_house",
+   "name": "White House",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "white_house",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*white house*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "orange_house",
+   "name": "Orange House",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "orange_house",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*orange house*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "java_server",
+   "name": "The Java Server",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "java_server",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*the java server*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "gilded_truffle",
+   "name": "The Gilded Truffle",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "gilded_truffle",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*the gilded truffle*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "springfield_downs",
+   "name": "Springfield Downs",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "springfield_downs",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*springfield downs*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "springfield_observatory",
+   "name": "Springfield Observatory",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "springfield_observatory",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*springfield observatory*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "reactor_core",
+   "name": "Reactor Core",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "reactor_core",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*reactor core*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "police_station",
+   "name": "Police Station",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "police_station",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*police station*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "retirement_castle",
+   "name": "Retirement Castle",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "retirement_castle",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*retirement castle*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "springfield_penitentiary",
+   "name": "Springfield Penitentiary",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "springfield_penitentiary",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*springfield penitentiary*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "duff_brewery",
+   "name": "Duff Brewery",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "duff_brewery",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*duff brewery*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "lard_lad",
+   "name": "Lard Lad Donuts",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "lard_lad",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*lard lad donuts*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "aztec_theatre",
+   "name": "Aztec Theatre",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "aztec_theatre",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*aztec theatre*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "volcano_lair",
+   "name": "Volcano Lair",
+   "category": "Buildings",
+   "section": "Buildings",
+   "game_id": "volcano_lair",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*volcano lair*"
+   ],
+   "note": "Sheet page link not confirmed; find the sheet by this name in Buildings."
+  },
+  {
+   "key": "decor_bench",
+   "name": "Park Bench",
+   "category": "Decorations",
+   "section": "Decorations",
+   "game_id": "bench",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/256400/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*bench*"
+   ],
+   "note": "Site example: 'Checkpoint Park Bench'. Look for a plain Park Bench sheet."
+  },
+  {
+   "key": "decor_fountain",
+   "name": "Town Fountain",
+   "category": "Decorations",
+   "section": "Decorations",
+   "game_id": "fountain",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/233859/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*fountain*"
+   ],
+   "note": "Site example: 'Constant Fountain'. Look for a Fountain sheet."
+  },
+  {
+   "key": "decor_gold_statue",
+   "name": "Golden Donut Statue",
+   "category": "Decorations",
+   "section": "Decorations",
+   "game_id": "gold_statue",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/245026/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*donut statue*",
+    "*golden*statue*"
+   ],
+   "note": "Site example: 'Donut Statue'."
+  },
+  {
+   "key": "decor_fence",
+   "name": "Picket Fence",
+   "category": "Decorations",
+   "section": "Decorations",
+   "game_id": "fence",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/245022/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*fence*"
+   ],
+   "note": "Site example: 'Donut Fence' (not confirmed to fit). Look for a Picket Fence sheet."
+  },
+  {
+   "key": "decor_oak_tree",
+   "name": "Oak Tree",
+   "category": "Decorations",
+   "section": "Decorations",
+   "game_id": "oak_tree",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*tree*",
+    "*grove*"
+   ],
+   "note": "Find a matching tree sheet in Decorations."
+  },
+  {
+   "key": "decor_big_tree",
+   "name": "Big Maple",
+   "category": "Decorations",
+   "section": "Decorations",
+   "game_id": "big_tree",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*maple*",
+    "*tree*"
+   ],
+   "note": ""
+  },
+  {
+   "key": "decor_pine_tree",
+   "name": "Pine Tree",
+   "category": "Decorations",
+   "section": "Decorations",
+   "game_id": "pine_tree",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*pine*"
+   ],
+   "note": ""
+  },
+  {
+   "key": "decor_bush",
+   "name": "Bush",
+   "category": "Decorations",
+   "section": "Decorations",
+   "game_id": "bush",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*bush*"
+   ],
+   "note": ""
+  },
+  {
+   "key": "decor_flowers",
+   "name": "Flower Patch",
+   "category": "Decorations",
+   "section": "Decorations",
+   "game_id": "flowers",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*flower*"
+   ],
+   "note": ""
+  },
+  {
+   "key": "decor_hedge",
+   "name": "Hedge",
+   "category": "Decorations",
+   "section": "Decorations",
+   "game_id": "hedge",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*hedge*"
+   ],
+   "note": ""
+  },
+  {
+   "key": "decor_streetlamp",
+   "name": "Street Lamp",
+   "category": "Decorations",
+   "section": "Decorations",
+   "game_id": "streetlamp",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*lamp*"
+   ],
+   "note": ""
+  },
+  {
+   "key": "decor_statue",
+   "name": "Founder Statue",
+   "category": "Decorations",
+   "section": "Decorations",
+   "game_id": "statue",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*statue*"
+   ],
+   "note": ""
+  },
+  {
+   "key": "decor_billboard",
+   "name": "Billboard",
+   "category": "Decorations",
+   "section": "Decorations",
+   "game_id": "billboard",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*billboard*"
+   ],
+   "note": ""
+  },
+  {
+   "key": "decor_donut_balloon",
+   "name": "Donut Balloon",
+   "category": "Decorations",
+   "section": "Decorations",
+   "game_id": "donut_balloon",
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*balloon*"
+   ],
+   "note": ""
+  },
+  {
+   "key": "river",
+   "name": "River",
+   "category": "Terrain",
+   "section": "Tiles",
+   "game_id": null,
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/258231/",
+   "format": "PNG, 1032x1254",
+   "status": "awaiting_upload",
+   "match": [
+    "*river*"
+   ],
+   "note": "Tiles section has 9 sheets; only River is confirmed by name."
+  },
+  {
+   "key": "portrait_the_simpsons",
+   "name": "The Simpsons",
+   "category": "Character portraits",
+   "section": "Character Portraits",
+   "game_id": null,
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/143370/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*the simpsons*"
+   ],
+   "note": "Confirmed."
+  },
+  {
+   "key": "portrait_simpsons_babies",
+   "name": "Simpsons Babies",
+   "category": "Character portraits",
+   "section": "Character Portraits",
+   "game_id": null,
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/158701/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*simpsons babies*"
+   ],
+   "note": "Link confirmed."
+  },
+  {
+   "key": "portrait_love_and_war",
+   "name": "Love and War",
+   "category": "Character portraits",
+   "section": "Character Portraits",
+   "game_id": null,
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/158631/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*love and war*"
+   ],
+   "note": "Link confirmed."
+  },
+  {
+   "key": "portrait_springfield_enlightened",
+   "name": "Springfield Enlightened",
+   "category": "Character portraits",
+   "section": "Character Portraits",
+   "game_id": null,
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/158587/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*springfield enlightened*"
+   ],
+   "note": "Link confirmed."
+  },
+  {
+   "key": "portrait_treehouse_of_horror_xxxi",
+   "name": "Treehouse of Horror XXXI",
+   "category": "Character portraits",
+   "section": "Character Portraits",
+   "game_id": null,
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/143358/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*treehouse of horror xxxi*"
+   ],
+   "note": "Link confirmed."
+  },
+  {
+   "key": "portrait_all_this_jazz",
+   "name": "All This Jazz",
+   "category": "Character portraits",
+   "section": "Character Portraits",
+   "game_id": null,
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/143374/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*all this jazz*"
+   ],
+   "note": "Link confirmed."
+  },
+  {
+   "key": "portrait_apus_family",
+   "name": "Apu's Family",
+   "category": "Character portraits",
+   "section": "Character Portraits",
+   "game_id": null,
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/225656/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*apu's family*"
+   ],
+   "note": "Link confirmed."
+  },
+  {
+   "key": "portrait_blargsgiving",
+   "name": "Blargsgiving",
+   "category": "Character portraits",
+   "section": "Character Portraits",
+   "game_id": null,
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/143486/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*blargsgiving*"
+   ],
+   "note": "Link confirmed."
+  },
+  {
+   "key": "portrait_foodie_fight",
+   "name": "Foodie Fight",
+   "category": "Character portraits",
+   "section": "Character Portraits",
+   "game_id": null,
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/158630/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*foodie fight*"
+   ],
+   "note": "Link confirmed."
+  },
+  {
+   "key": "portrait_game_of_games",
+   "name": "Game of Games",
+   "category": "Character portraits",
+   "section": "Character Portraits",
+   "game_id": null,
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/143371/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*game of games*"
+   ],
+   "note": "Link confirmed."
+  },
+  {
+   "key": "portrait_no_bucks_given",
+   "name": "No Bucks Given",
+   "category": "Character portraits",
+   "section": "Character Portraits",
+   "game_id": null,
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/",
+   "format": "PNG sheet",
+   "status": "awaiting_upload",
+   "match": [
+    "*no bucks given*"
+   ],
+   "note": "Title confirmed, page link not captured."
+  },
+  {
+   "key": "title_screen",
+   "name": "Fears of a Clown (title screen art)",
+   "category": "Interface",
+   "section": "Title Screen Artworks",
+   "game_id": null,
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/225657/",
+   "format": "PNG",
+   "status": "awaiting_upload",
+   "match": [
+    "*fears of a clown*"
+   ],
+   "note": "The section Title Screen Artworks has 1 sheet; the name is not fully confirmed."
+  },
+  {
+   "key": "scratch_r_ticket",
+   "name": "Scratch-R Ticket",
+   "category": "Minigames",
+   "section": "Minigames",
+   "game_id": null,
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/234584/",
+   "format": "PNG",
+   "status": "awaiting_upload",
+   "match": [
+    "*scratch-r ticket*"
+   ],
+   "note": ""
+  },
+  {
+   "key": "sideshow_you",
+   "name": "Sideshow You",
+   "category": "Minigames",
+   "section": "Minigames",
+   "game_id": null,
+   "source_page": "https://www.spriters-resource.com/mobile/thesimpsonstappedout/asset/234583/",
+   "format": "PNG",
+   "status": "awaiting_upload",
+   "match": [
+    "*sideshow you*"
+   ],
+   "note": ""
+  }
+ ]
+}
