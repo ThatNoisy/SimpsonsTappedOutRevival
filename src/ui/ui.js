@@ -240,7 +240,8 @@ export class UI {
     } else if (this.panelKind === 'menu' && this.menuTab === 'daily') {
       this._tick += 1;
       if (this._tick % 6 === 0) {
-        const body = this.el.panel.querySelector('.sheet-body');
+        // Only refresh the daily list: the tab bar lives in .sheet-body too and must stay.
+        const body = this.el.panel.querySelector('#menu-body');
         if (body) body.innerHTML = menuBody(this, 'daily');
       }
     }
@@ -283,15 +284,17 @@ export class UI {
     if (!grid) return;
     const g = this.game;
     const q = this.shopQuery.trim().toLowerCase();
-    let list = BUILDING_LIST.filter((d) => (this.shopCat === 'all' || d.cat === this.shopCat));
-    if (q) list = list.filter((d) => d.name.toLowerCase().includes(q) || (d.desc || '').toLowerCase().includes(q));
+    const searching = q.length > 0;
+    // A search looks in every category, not only in the open tab.
+    let list = BUILDING_LIST.filter((d) => searching || this.shopCat === 'all' || d.cat === this.shopCat);
+    if (searching) list = list.filter((d) => d.name.toLowerCase().includes(q) || (d.desc || '').toLowerCase().includes(q));
     const s = this.shopSort;
     if (s === 'price-asc') list = [...list].sort((a, b) => a.cost - b.cost);
     else if (s === 'price-desc') list = [...list].sort((a, b) => b.cost - a.cost);
     else if (s === 'name') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
     else if (s === 'level') list = [...list].sort((a, b) => a.level - b.level || a.cost - b.cost);
     let html = '';
-    if (this.shopCat === 'all' || this.shopCat === 'decor') html += this._landCardHtml();
+    if (!searching && (this.shopCat === 'all' || this.shopCat === 'decor')) html += this._landCardHtml();
     for (const def of list) {
       const lock = g.lockReason(def);
       const placedCount = g.state.objects.filter((o) => o.id === def.id).length;
