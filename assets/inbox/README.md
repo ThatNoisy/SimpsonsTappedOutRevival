@@ -28,7 +28,26 @@ I then download the ZIP, unpack it in a temporary folder, sort and rename the fi
 
 Notes:
 
-- The GitHub web upload takes files up to 25 MB each. For a larger ZIP, split it into
-  parts or upload the PNG files directly.
+- The GitHub web upload takes files up to 25 MB each.
 - The ZIP must be a real `.zip` file. A folder of PNG files also works.
 - GitHub does not keep empty folders, so this `README.md` stays here.
+
+## ZIP bigger than 25 MB: use a GitHub Release
+
+A GitHub Release takes one file up to 2 GB, and the file does not go into the git
+history.
+
+1. Open the repository on GitHub, then click **Releases** → **Draft a new release**.
+2. In **Choose a tag**, type a short name such as `assets-1`, then click **Create new tag**.
+3. In **Release title**, type a short title such as `Sprite ZIP 1`.
+4. Drag the ZIP into the box **Attach binaries by dropping them here**.
+5. Click **Publish release**.
+6. Tell me the tag name in the chat.
+
+I then download the ZIP from the release, unpack it in a temporary folder, sort and rename
+the files into `assets/game/...`, delete the release when it is done, and check the result
+on the live site.
+
+Other ways that also work: split the ZIP into parts of 20 MB or less and upload the parts
+to this folder, or send me a public download link (for example Google Drive, Dropbox or
+WeTransfer) in the chat.
