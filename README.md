@@ -417,6 +417,18 @@ src/
 Game state is a plain JSON object (`state` in `src/core/game.js`); rendering and UI read it
 and call methods on the `Game` object. No UI code is inside the data or rules files.
 
+## Character sprite files (optional)
+
+The game draws every character in code. You can use PNG frames in place of the drawing:
+put them in `assets/game/<id>/` and name them
+
+- `assets/game/<id>/<id>_idle_0.png`, `_1.png`, ... (up to 6 frames)
+- `assets/game/<id>/<id>_walk_0.png`, `_1.png`, ... (up to 12 frames)
+
+`<id>` is the character id (`homer`, `lisa`, `bart`, `marge`, ...). Frames face right, have a
+transparent background, and the feet stand on the bottom edge, centred. A character with
+no files keeps the drawn figure. Full list and file format: [`assets/game/README.md`](assets/game/README.md).
+
 ## Save data
 
 * Database `tsto-revival` (IndexedDB, store `saves`). Keys: `slot:slot1`, `slot:slot2`,

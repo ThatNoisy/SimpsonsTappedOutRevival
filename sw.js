@@ -1,6 +1,6 @@
 // Service worker: caches the app shell so the game starts offline after the first visit.
 // All paths are relative, so this works in a domain root and in a sub-folder (GitHub Pages).
-const CACHE = 'springfield-revival-v8';
+const CACHE = 'springfield-revival-v9';
 const ASSETS = [
   './', './index.html', './styles.css', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
@@ -9,7 +9,7 @@ const ASSETS = [
   './src/data/quests.js', './src/data/achievements.js',
   './src/core/storage.js', './src/core/economy.js', './src/core/quests.js',
   './src/core/progress.js', './src/core/game.js', './src/core/audio.js',
-  './src/render/renderer.js',
+  './src/render/renderer.js', './src/render/sprites.js',
   './src/render/art/index.js', './src/render/art/helpers.js',
   './src/render/art/buildingsA.js', './src/render/art/buildingsB.js',
   './src/render/art/decor.js', './src/render/art/characterArt.js',

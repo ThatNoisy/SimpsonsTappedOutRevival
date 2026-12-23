@@ -5,6 +5,7 @@ import { Renderer } from './render/renderer.js';
 import { Controls } from './input/controls.js';
 import { UI } from './ui/ui.js';
 import { Sfx } from './core/audio.js';
+import { preloadSprites, SPRITE_STORE } from './render/sprites.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -181,8 +182,11 @@ async function boot() {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch((e) => console.warn('[sw] registration failed', e));
   }
 
+  // optional real sprite frames (assets/game/<id>/<id>_<anim>_<n>.png); the drawn art is the fallback
+  preloadSprites().then(() => { ui._drawAvatar(); }).catch(() => {});
+
   // expose for debugging / automated tests
-  window.__springfield = { game, renderer, controls, ui, sfx, storage: Storage, saveNow };
+  window.__springfield = { game, renderer, controls, ui, sfx, storage: Storage, saveNow, sprites: SPRITE_STORE };
 
   // hide loader
   const loading = $('loading');

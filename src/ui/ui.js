@@ -7,6 +7,7 @@ import { activeQuestList, questStepsView } from '../core/quests.js';
 import { conformPoints, conformStars, boosted, fmtNum, fmtTime, rushCost } from '../core/economy.js';
 import { claimDaily, dailyProgress } from '../core/progress.js';
 import { renderDefThumb, renderCharThumb } from '../render/art/index.js';
+import { getSprites } from '../render/sprites.js';
 import { MENU_TABS, menuTabsHtml, menuBody } from './menus.js';
 
 const SPEAKERS = {
@@ -112,6 +113,18 @@ export class UI {
     const c = cv.getContext('2d');
     const W = cv.width, H = cv.height;
     c.clearRect(0, 0, W, H);
+    // use the supplied Homer sprite for the portrait when it exists (head = top square of the frame)
+    const sp = getSprites('homer');
+    const img = sp && (sp.idle[0] || sp.walk[0]);
+    if (img) {
+      const side = Math.min(img.width, img.height * 0.42);
+      const sx = (img.width - side) / 2, sy = 0;
+      c.save();
+      c.imageSmoothingQuality = 'high';
+      c.drawImage(img, sx, sy, side, side * 1.02, 0, 1, W, W * 1.02);
+      c.restore();
+      return;
+    }
     c.save();
     c.scale(W / 96, H / 96);
     c.lineJoin = 'round'; c.lineCap = 'round';
