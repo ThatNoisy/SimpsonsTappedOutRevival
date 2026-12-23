@@ -61,12 +61,29 @@ function drawSpriteFigure(ctx, def, img, pos, ch, time, opts = {}) {
   ctx.restore();
 }
 
+const DONE_FPS = 8;
+
 export function drawCharacterWorld(ctx, charDef, pos, ch, time, opts = {}) {
   const sp = getSprites(charDef.id);
   if (sp && sp.idle.length) {
-    const walking = ch.state === 'walking' && sp.walk.length > 0;
-    const frames = walking ? sp.walk : sp.idle;
-    const fps = walking ? 8 : 2.2;
+    const state = ch.state;
+    // task finished: play the "done" pose once, then stand idle until the player collects.
+    // ch.doneAt is set by game.update() with Date.now() (same clock as endsAt).
+    if (state === 'done' && sp.done && sp.done.length) {
+      const t = (Date.now() - (ch.doneAt || 0)) / 1000;
+      if (t >= 0 && t < sp.done.length / DONE_FPS) {
+        drawSpriteFigure(ctx, charDef, sp.done[Math.floor(t * DONE_FPS)], pos, ch, time, opts);
+        return;
+      }
+    }
+    let frames = sp.idle, fps = 2.2;
+    if (state === 'walking' && sp.walk.length) {
+      frames = sp.walk; fps = 8;
+    } else if (state === 'working') {
+      // a loop for this task (work_<taskId>), else the generic work loop, else idle
+      const wf = (sp.workByTask && sp.workByTask[ch.taskId]) || sp.work;
+      if (wf && wf.length) { frames = wf; fps = 6; }
+    }
     const seed = (charDef.id.charCodeAt(0) % 7) * 0.37;
     const idx = Math.floor((time + seed) * fps) % frames.length;
     drawSpriteFigure(ctx, charDef, frames[idx], pos, ch, time, opts);

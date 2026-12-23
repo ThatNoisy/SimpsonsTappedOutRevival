@@ -424,6 +424,9 @@ put them in `assets/game/<id>/` and name them
 
 - `assets/game/<id>/<id>_idle_0.png`, `_1.png`, ... (up to 6 frames)
 - `assets/game/<id>/<id>_walk_0.png`, `_1.png`, ... (up to 12 frames)
+- `assets/game/<id>/<id>_work_<task>_0.png`, ... (optional working loop for one task, 12 frames)
+- `assets/game/<id>/<id>_work_0.png`, ... (optional working loop for any task)
+- `assets/game/<id>/<id>_done_0.png`, ... (optional pose played once when a task is finished)
 
 `<id>` is the character id (`homer`, `lisa`, `bart`, `marge`, ...). Frames face right, have a
 transparent background, and the feet stand on the bottom edge, centred. A character with

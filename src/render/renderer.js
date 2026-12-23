@@ -447,10 +447,12 @@ export class Renderer {
         const bx = base.x, by = base.y - rise;
         if (bx < -40 || bx > W + 40 || by < -40 || by > H + 40) continue;
         if (o.state === 'building' && it.def.kind === 'building') {
-          this.drawProgress(ctx, bx, by, 34, 7, Math.max(0, Math.min(1, 1 - this.remainingTime(o, now) / (it.def.buildTime * 1000))));
-          this.drawLabel(ctx, bx, by - 12, fmtTime(Math.max(0, this.remainingTime(o, now) / 1000)), '#ffffff');
+          // game timestamps (lastCollect, since, endsAt, doneAt) use Date.now(); `now` is the animation clock
+          const clock = Date.now();
+          this.drawProgress(ctx, bx, by, 34, 7, Math.max(0, Math.min(1, 1 - this.remainingTime(o, clock) / (it.def.buildTime * 1000))));
+          this.drawLabel(ctx, bx, by - 12, fmtTime(Math.max(0, this.remainingTime(o, clock) / 1000)), '#ffffff');
         } else if (it.def.kind === 'building') {
-          if (game.isCollectable(o, now)) {
+          if (game.isCollectable(o, Date.now())) {
             const bob = Math.sin(time * 4 + o.uid) * 2.5;
             this.drawBubble(ctx, bx, by + bob, 14, '#7be06b', '$', '#1d4a1f');
           } else if (this.questTargets.buildings[o.id] && it.def.kind === 'building') {
@@ -471,7 +473,7 @@ export class Renderer {
         } else if (ch.state === 'working') {
           const t = (CHARACTERS[it.id].tasks || []).find((x) => x.id === ch.taskId);
           if (t) {
-            const total = t.seconds * 1000, left = Math.max(0, ch.endsAt - now);
+            const total = t.seconds * 1000, left = Math.max(0, ch.endsAt - Date.now());
             this.drawProgress(ctx, bx, by + 8, 30, 6, 1 - left / total);
             this.drawLabel(ctx, bx, by - 2, fmtTime(left / 1000), '#ffffff');
           }
